@@ -23,7 +23,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.x"
+          python-version: "3.13"
 
       - name: Install pre-commit
         run: python -m pip install pre-commit
@@ -39,11 +39,11 @@ jobs:
 
       - name: Build docker-ci image
         shell: bash
-        run: cd docker && ./build-ci-image.sh
+        run: cd docker && bash ./build-ci-image.sh
 
       - name: Build docker-dev image
         shell: bash
-        run: cd docker && ./build-dev-image.sh
+        run: cd docker && bash ./build-dev-image.sh
 
       - name: Build .devcontainer docker image
         shell: bash
@@ -72,6 +72,7 @@ jobs:
         with:
           cache-key: vcpkg-gcc-15
           dependency-manager: vcpkg
+          toolchain-ppa: "true"
           packages: gcc-15 g++-15
 
       - name: Configure with vcpkg

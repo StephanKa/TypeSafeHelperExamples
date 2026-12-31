@@ -32,6 +32,20 @@ add_executable(
     persistent_storage_tests.cpp
     validated_configuration_tests.cpp
     type_safe_helpers_tests.cpp)
+
+if(CMAKE_CXX_COMPILER_ID
+   STREQUAL
+   "Clang"
+   AND CMAKE_CXX_COMPILER_VERSION
+       VERSION_GREATER_EQUAL
+       22
+   AND CMAKE_CXX_COMPILER_VERSION
+       VERSION_LESS
+       23)
+    # Clang 22 diagnoses Catch2's __COUNTER__ expansion under -Wpedantic.
+    target_compile_definitions(catch_tests PRIVATE CATCH_CONFIG_NO_COUNTER)
+endif()
+
 target_link_libraries(
     catch_tests
     PRIVATE myproject::project_warnings
