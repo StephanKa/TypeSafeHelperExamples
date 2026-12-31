@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+      - "/.github/actions/*"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+  - package-ecosystem: vcpkg
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directories:
+      - "/docker"
+      - "/.devcontainer"
+    schedule:
+      interval: weekly

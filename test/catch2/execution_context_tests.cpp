@@ -1,0 +1,41 @@
+#include <catch2/catch_all.hpp>
+#include <myproject/execution_context.hpp>
+#include <type_traits>
+
+namespace {
+using myproject::execution_context::IsrContext;
+using myproject::execution_context::ThreadContext;
+
+struct Queue
+{
+    void push(ThreadContext, int) {}
+    bool tryPush(IsrContext, int) { return true; }
+};
+
+static_assert(!std::is_default_constructible_v<IsrContext>);
+static_assert(!std::is_default_constructible_v<ThreadContext>);
+static_assert(!std::is_convertible_v<IsrContext, ThreadContext>);
+static_assert(!std::is_convertible_v<ThreadContext, IsrContext>);
+static_assert(std::is_invocable_v<decltype(&Queue::push), Queue &, ThreadContext, int>);
+static_assert(!std::is_invocable_v<decltype(&Queue::push), Queue &, IsrContext, int>);
+static_assert(std::is_invocable_v<decltype(&Queue::tryPush), Queue &, IsrContext, int>);
+static_assert(!std::is_invocable_v<decltype(&Queue::tryPush), Queue &, ThreadContext, int>);
+
+int isrCalls = 0;
+int threadCalls = 0;
+
+void onInterrupt(IsrContext) { ++isrCalls; }
+void onThread(ThreadContext) { ++threadCalls; }
+}// namespace
+
+TEST_CASE("Execution context entry wrappers invoke their handlers", "[execution_context]")
+{
+    isrCalls = 0;
+    threadCalls = 0;
+    auto *vectorEntry = &myproject::execution_context::isrEntry<onInterrupt>;
+    auto *taskEntry = &myproject::execution_context::threadEntry<onThread>;
+    vectorEntry();
+    taskEntry(nullptr);
+    REQUIRE(isrCalls == 1);
+    REQUIRE(threadCalls == 1);
+}

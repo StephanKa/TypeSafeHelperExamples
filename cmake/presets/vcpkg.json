@@ -1,0 +1,237 @@
+{
+  "version": 7,
+  "include": [
+    "windows.json",
+    "linux-gcc.json",
+    "linux-clang.json",
+    "special.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "conf-vcpkg",
+      "hidden": true,
+      "cacheVariables": {
+        "CPP_STARTER_DEPENDENCY_PROVIDER": "vcpkg",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_INSTALLED_DIR": "${sourceDir}/out/vcpkg_installed/${presetName}",
+        "CPP_STARTER_USE_EMBEDDED_TOOLCHAIN": "OFF",
+        "CPP_STARTER_USE_SLINT": "OFF"
+      }
+    },
+    {
+      "name": "conf-vcpkg-windows",
+      "hidden": true,
+      "inherits": "conf-vcpkg",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static-md"
+      }
+    },
+    {
+      "name": "windows-2022-msvc-debug-vcpkg",
+      "displayName": "Visual Studio 17 2022 Debug with vcpkg",
+      "inherits": [
+        "conf-vcpkg-windows",
+        "windows-2022-msvc-debug"
+      ],
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    },
+    {
+      "name": "windows-2022-msvc-release-vcpkg",
+      "displayName": "Visual Studio 17 2022 Release with vcpkg",
+      "inherits": [
+        "conf-vcpkg-windows",
+        "windows-2022-msvc-release"
+      ],
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    },
+    {
+      "name": "unixlike-gcc-15-debug-vcpkg",
+      "displayName": "GCC 15 Debug with vcpkg",
+      "inherits": [
+        "unixlike-gcc-15-debug",
+        "conf-vcpkg"
+      ],
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux"
+      },
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    },
+    {
+      "name": "unixlike-gcc-15-release-vcpkg",
+      "displayName": "GCC 15 Release with vcpkg",
+      "inherits": [
+        "unixlike-gcc-15-release",
+        "conf-vcpkg"
+      ],
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux"
+      },
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    },
+    {
+      "name": "unixlike-clang-22-debug-vcpkg",
+      "displayName": "Clang 22 Debug with vcpkg",
+      "inherits": [
+        "unixlike-clang-22-debug",
+        "conf-vcpkg"
+      ],
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux"
+      },
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    },
+    {
+      "name": "unixlike-clang-22-release-vcpkg",
+      "displayName": "Clang 22 Release with vcpkg",
+      "inherits": [
+        "unixlike-clang-22-release",
+        "conf-vcpkg"
+      ],
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux"
+      },
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    },
+    {
+      "name": "conf-vcpkg-arm",
+      "hidden": true,
+      "inherits": "conf-vcpkg",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "arm-none-eabi-cortex-m4",
+        "VCPKG_HOST_TRIPLET": "x64-linux"
+      }
+    },
+    {
+      "name": "gcc-arm-debug-vcpkg",
+      "displayName": "GCC ARM Debug with vcpkg",
+      "inherits": [
+        "gcc-arm-debug",
+        "conf-vcpkg-arm"
+      ],
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CPP_STARTER_USE_EMBEDDED_TOOLCHAIN": "ON"
+      },
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    },
+    {
+      "name": "gcc-arm-release-vcpkg",
+      "displayName": "GCC ARM Release with vcpkg",
+      "inherits": [
+        "gcc-arm-release",
+        "conf-vcpkg-arm"
+      ],
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CPP_STARTER_USE_EMBEDDED_TOOLCHAIN": "ON"
+      },
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-windows-2022-msvc-debug-vcpkg",
+      "configurePreset": "windows-2022-msvc-debug-vcpkg"
+    },
+    {
+      "name": "build-windows-2022-msvc-release-vcpkg",
+      "configurePreset": "windows-2022-msvc-release-vcpkg"
+    },
+    {
+      "name": "build-unixlike-gcc-15-debug-vcpkg",
+      "configurePreset": "unixlike-gcc-15-debug-vcpkg"
+    },
+    {
+      "name": "build-unixlike-gcc-15-release-vcpkg",
+      "configurePreset": "unixlike-gcc-15-release-vcpkg"
+    },
+    {
+      "name": "build-unixlike-clang-22-debug-vcpkg",
+      "configurePreset": "unixlike-clang-22-debug-vcpkg"
+    },
+    {
+      "name": "build-unixlike-clang-22-release-vcpkg",
+      "configurePreset": "unixlike-clang-22-release-vcpkg"
+    },
+    {
+      "name": "build-gcc-arm-debug-vcpkg",
+      "configurePreset": "gcc-arm-debug-vcpkg"
+    },
+    {
+      "name": "build-gcc-arm-release-vcpkg",
+      "configurePreset": "gcc-arm-release-vcpkg"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-windows-2022-msvc-debug-vcpkg",
+      "configurePreset": "windows-2022-msvc-debug-vcpkg",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "test-windows-2022-msvc-release-vcpkg",
+      "configurePreset": "windows-2022-msvc-release-vcpkg",
+      "configuration": "RelWithDebInfo",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "test-unixlike-gcc-15-debug-vcpkg",
+      "configurePreset": "unixlike-gcc-15-debug-vcpkg",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "test-unixlike-gcc-15-release-vcpkg",
+      "configurePreset": "unixlike-gcc-15-release-vcpkg",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "test-unixlike-clang-22-debug-vcpkg",
+      "configurePreset": "unixlike-clang-22-debug-vcpkg",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "test-unixlike-clang-22-release-vcpkg",
+      "configurePreset": "unixlike-clang-22-release-vcpkg",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    }
+  ]
+}

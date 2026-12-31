@@ -1,0 +1,1 @@
+# Add approved spellings and project terms, one word per line.

@@ -1,0 +1,394 @@
+{
+  "version": 7,
+  "include": [
+    "base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "unixlike-clang-22-debug-minimal",
+      "displayName": "Clang 22 Debug - Minimal",
+      "description": "Target Unix-like OS with Clang 22, debug build type, and optional examples disabled",
+      "inherits": [
+        "conf-examples-off",
+        "conf-unixlike-common"
+      ],
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-22",
+        "CMAKE_CXX_COMPILER": "clang++-22",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-clang-18-debug",
+      "displayName": "Clang 18 Debug",
+      "description": "Target Unix-like OS with the Clang 18 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-18",
+        "CMAKE_CXX_COMPILER": "clang++-18",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-clang-18-release",
+      "displayName": "Clang 18 Release",
+      "description": "Target Unix-like OS with the Clang 18 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-18",
+        "CMAKE_CXX_COMPILER": "clang++-18",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "unixlike-clang-19-debug",
+      "displayName": "Clang 19 Debug",
+      "description": "Target Unix-like OS with the Clang 19 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-19",
+        "CMAKE_CXX_COMPILER": "clang++-19",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-clang-19-release",
+      "displayName": "Clang 19 Release",
+      "description": "Target Unix-like OS with the Clang 19 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-19",
+        "CMAKE_CXX_COMPILER": "clang++-19",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "unixlike-clang-20-debug",
+      "displayName": "Clang 20 Debug",
+      "description": "Target Unix-like OS with the Clang 20 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-20",
+        "CMAKE_CXX_COMPILER": "clang++-20",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-clang-20-release",
+      "displayName": "Clang 20 Release",
+      "description": "Target Unix-like OS with the Clang 20 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-20",
+        "CMAKE_CXX_COMPILER": "clang++-20",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "unixlike-clang-21-debug",
+      "displayName": "Clang 21 Debug",
+      "description": "Target Unix-like OS with the Clang 21 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-21",
+        "CMAKE_CXX_COMPILER": "clang++-21",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-clang-21-release",
+      "displayName": "Clang 21 Release",
+      "description": "Target Unix-like OS with the Clang 21 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-21",
+        "CMAKE_CXX_COMPILER": "clang++-21",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "unixlike-clang-18-debug-static-analysis",
+      "displayName": "Clang 18 Debug - Static Analysis",
+      "description": "Target Unix-like OS with the Clang 18 compiler, debug build type",
+      "inherits": "unixlike-clang-18-debug",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-18",
+        "CMAKE_CXX_COMPILER": "clang++-18",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_CPPCHECK": "ON",
+        "ENABLE_CLANG_TIDY": "ON",
+        "ENABLE_INCLUDE_WHAT_YOU_USE": "ON"
+      }
+    },
+    {
+      "name": "unixlike-clang-19-debug-static-analysis",
+      "displayName": "Clang 19 Debug - Static Analysis",
+      "description": "Target Unix-like OS with the Clang 19 compiler, debug build type",
+      "inherits": "unixlike-clang-19-debug",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-19",
+        "CMAKE_CXX_COMPILER": "clang++-19",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_CPPCHECK": "ON",
+        "ENABLE_CLANG_TIDY": "ON",
+        "ENABLE_INCLUDE_WHAT_YOU_USE": "ON"
+      }
+    },
+    {
+      "name": "unixlike-clang-20-debug-static-analysis",
+      "displayName": "Clang 20 Debug - Static Analysis",
+      "description": "Target Unix-like OS with the Clang 20 compiler, debug build type",
+      "inherits": "unixlike-clang-20-debug",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-20",
+        "CMAKE_CXX_COMPILER": "clang++-20",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_CPPCHECK": "ON",
+        "ENABLE_CLANG_TIDY": "ON",
+        "ENABLE_INCLUDE_WHAT_YOU_USE": "ON"
+      }
+    },
+    {
+      "name": "unixlike-clang-21-debug-static-analysis",
+      "displayName": "Clang 21 Debug - Static Analysis",
+      "description": "Target Unix-like OS with the Clang 21 compiler, debug build type",
+      "inherits": "unixlike-clang-21-debug",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-21",
+        "CMAKE_CXX_COMPILER": "clang++-21",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_CPPCHECK": "ON",
+        "ENABLE_CLANG_TIDY": "ON",
+        "ENABLE_INCLUDE_WHAT_YOU_USE": "ON"
+      }
+    },
+    {
+      "name": "unixlike-clang-22-debug",
+      "displayName": "Clang 22 Debug",
+      "description": "Target Unix-like OS with the Clang 22 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-22",
+        "CMAKE_CXX_COMPILER": "clang++-22",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-clang-22-debug-instrumented",
+      "displayName": "Clang 22 Debug - Instrumented",
+      "description": "Target Unix-like OS with Clang 22 and CMake build instrumentation",
+      "inherits": "unixlike-clang-22-debug",
+      "cacheVariables": {
+        "ENABLE_CMAKE_INSTRUMENTATION": "ON",
+        "ENABLE_BUILD_WITH_TIME_TRACE": "ON",
+        "ENABLE_CACHE": "OFF"
+      }
+    },
+    {
+      "name": "unixlike-clang-22-debug-sbom",
+      "displayName": "Clang 22 Debug - SBOM",
+      "description": "Target Unix-like OS with Clang 22 and experimental CMake SBOM generation",
+      "inherits": "unixlike-clang-22-debug",
+      "cacheVariables": {
+        "ENABLE_SBOM": "ON"
+      }
+    },
+    {
+      "name": "unixlike-clang-22-release",
+      "displayName": "Clang 22 Release",
+      "description": "Target Unix-like OS with the Clang 22 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-22",
+        "CMAKE_CXX_COMPILER": "clang++-22",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "unixlike-clang-22-debug-static-analysis",
+      "displayName": "Clang 22 Debug - Static Analysis",
+      "description": "Target Unix-like OS with the Clang 22 compiler, debug build type",
+      "inherits": "unixlike-clang-22-debug",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-22",
+        "CMAKE_CXX_COMPILER": "clang++-22",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_CPPCHECK": "ON",
+        "ENABLE_CLANG_TIDY": "ON",
+        "ENABLE_INCLUDE_WHAT_YOU_USE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-unixlike-clang-22-debug-minimal",
+      "displayName": "Linux Clang 22 Debug - Minimal",
+      "configurePreset": "unixlike-clang-22-debug-minimal"
+    },
+    {
+      "name": "build-unixlike-clang-18-debug",
+      "displayName": "Linux Clang 18 Debug",
+      "configurePreset": "unixlike-clang-18-debug"
+    },
+    {
+      "name": "build-unixlike-clang-18-release",
+      "displayName": "Linux Clang 18 Release",
+      "configurePreset": "unixlike-clang-18-release"
+    },
+    {
+      "name": "build-unixlike-clang-19-debug",
+      "displayName": "Linux Clang 19 Debug",
+      "configurePreset": "unixlike-clang-19-debug"
+    },
+    {
+      "name": "build-unixlike-clang-19-release",
+      "displayName": "Linux Clang 19 Release",
+      "configurePreset": "unixlike-clang-19-release"
+    },
+    {
+      "name": "build-unixlike-clang-20-debug",
+      "displayName": "Linux Clang 20 Debug",
+      "configurePreset": "unixlike-clang-20-debug"
+    },
+    {
+      "name": "build-unixlike-clang-20-release",
+      "displayName": "Linux Clang 20 Release",
+      "configurePreset": "unixlike-clang-20-release"
+    },
+    {
+      "name": "build-unixlike-clang-21-debug",
+      "displayName": "Linux Clang 21 Debug",
+      "configurePreset": "unixlike-clang-21-debug"
+    },
+    {
+      "name": "build-unixlike-clang-21-release",
+      "displayName": "Linux Clang 21 Release",
+      "configurePreset": "unixlike-clang-21-release"
+    },
+    {
+      "name": "build-unixlike-clang-18-debug-static-analysis",
+      "displayName": "Linux Clang 18 Debug Static Analysis",
+      "configurePreset": "unixlike-clang-18-debug-static-analysis"
+    },
+    {
+      "name": "build-unixlike-clang-19-debug-static-analysis",
+      "displayName": "Linux Clang 19 Debug Static Analysis",
+      "configurePreset": "unixlike-clang-19-debug-static-analysis"
+    },
+    {
+      "name": "build-unixlike-clang-20-debug-static-analysis",
+      "displayName": "Linux Clang 20 Debug Static Analysis",
+      "configurePreset": "unixlike-clang-20-debug-static-analysis"
+    },
+    {
+      "name": "build-unixlike-clang-21-debug-static-analysis",
+      "displayName": "Linux Clang 21 Debug Static Analysis",
+      "configurePreset": "unixlike-clang-21-debug-static-analysis"
+    },
+    {
+      "name": "build-unixlike-clang-22-debug",
+      "displayName": "Linux Clang 22 Debug",
+      "configurePreset": "unixlike-clang-22-debug"
+    },
+    {
+      "name": "build-unixlike-clang-22-debug-instrumented",
+      "displayName": "Linux Clang 22 Debug Instrumented",
+      "configurePreset": "unixlike-clang-22-debug-instrumented"
+    },
+    {
+      "name": "build-unixlike-clang-22-debug-sbom",
+      "displayName": "Linux Clang 22 Debug SBOM",
+      "configurePreset": "unixlike-clang-22-debug-sbom"
+    },
+    {
+      "name": "build-unixlike-clang-22-release",
+      "displayName": "Linux Clang 22 Release",
+      "configurePreset": "unixlike-clang-22-release"
+    },
+    {
+      "name": "build-unixlike-clang-22-debug-static-analysis",
+      "displayName": "Linux Clang 22 Debug Static Analysis",
+      "configurePreset": "unixlike-clang-22-debug-static-analysis"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-unixlike-clang-22-debug-minimal",
+      "displayName": "Linux Clang 22 Debug - Minimal",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-22-debug-minimal"
+    },
+    {
+      "name": "test-unixlike-clang-18-debug",
+      "displayName": "Linux Clang 18 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-18-debug"
+    },
+    {
+      "name": "test-unixlike-clang-18-release",
+      "displayName": "Linux Clang 18 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-18-release"
+    },
+    {
+      "name": "test-unixlike-clang-19-debug",
+      "displayName": "Linux Clang 19 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-19-debug"
+    },
+    {
+      "name": "test-unixlike-clang-19-release",
+      "displayName": "Linux Clang 19 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-19-release"
+    },
+    {
+      "name": "test-unixlike-clang-20-debug",
+      "displayName": "Linux Clang 20 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-20-debug"
+    },
+    {
+      "name": "test-unixlike-clang-20-release",
+      "displayName": "Linux Clang 20 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-20-release"
+    },
+    {
+      "name": "test-unixlike-clang-21-debug",
+      "displayName": "Linux Clang 21 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-21-debug"
+    },
+    {
+      "name": "test-unixlike-clang-21-release",
+      "displayName": "Linux Clang 21 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-21-release"
+    },
+    {
+      "name": "test-unixlike-clang-22-debug",
+      "displayName": "Linux Clang 22 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-22-debug"
+    },
+    {
+      "name": "test-unixlike-clang-22-debug-instrumented",
+      "displayName": "Linux Clang 22 Debug Instrumented",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-22-debug-instrumented"
+    },
+    {
+      "name": "test-unixlike-clang-22-debug-sbom",
+      "displayName": "Linux Clang 22 Debug SBOM",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-22-debug-sbom"
+    },
+    {
+      "name": "test-unixlike-clang-22-release",
+      "displayName": "Linux Clang 22 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-clang-22-release"
+    }
+  ]
+}

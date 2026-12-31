@@ -1,0 +1,7 @@
+extends: existence
+message: "Check whether '%s' can be shortened."
+level: warning
+ignorecase: true
+tokens:
+  - in order to
+  - due to the fact that

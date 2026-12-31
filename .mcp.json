@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "cppAiAssistants": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "${CPP_AI_MCP_PROJECT}",
+        "run",
+        "--no-sync",
+        "--frozen",
+        "python",
+        "bootstrap_mcp.py"
+      ],
+      "tools": ["*"]
+    }
+  }
+}

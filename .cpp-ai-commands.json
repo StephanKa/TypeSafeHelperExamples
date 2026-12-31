@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {
+      "name": "configure-windows-minimal",
+      "category": "configure",
+      "command": "cmake --preset windows-2022-msvc-debug-minimal",
+      "working_directory": ".",
+      "prerequisites": ["CMake 4.0.0 or newer", "Conan 2.x", "Visual Studio 2022 toolchain"],
+      "source": "BUILD.md#configure",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "build-windows-minimal",
+      "category": "build",
+      "command": "cmake --build --preset build-windows-2022-msvc-debug-minimal",
+      "working_directory": ".",
+      "prerequisites": ["Configured windows-2022-msvc-debug-minimal preset"],
+      "source": "BUILD.md#build",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "test-windows-minimal",
+      "category": "test",
+      "command": "ctest --preset test-windows-2022-msvc-debug-minimal",
+      "working_directory": ".",
+      "prerequisites": ["Built windows-2022-msvc-debug-minimal preset"],
+      "source": "BUILD.md#run-tests",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "test-python-scripts",
+      "category": "test",
+      "command": "python -m unittest discover -s scripts -p \"test_*.py\"",
+      "working_directory": ".",
+      "prerequisites": ["Python 3"],
+      "source": "BUILD.md#gitlab-conan-registry-validation",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "pre-commit-all",
+      "category": "format_analysis",
+      "command": "pre-commit run --all-files",
+      "working_directory": ".",
+      "prerequisites": ["pre-commit"],
+      "source": "BUILD.md#static-analysis-and-formatting",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "clang-format-check",
+      "category": "format_analysis",
+      "command": "cmake --build out/build/unixlike-clang-19-debug-static-analysis --target clang-format-check",
+      "working_directory": ".",
+      "prerequisites": ["Configured and built unixlike-clang-19-debug-static-analysis preset"],
+      "source": "BUILD.md#static-analysis-and-formatting",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "clang-tidy-check",
+      "category": "format_analysis",
+      "command": "cmake --build out/build/unixlike-clang-19-debug-static-analysis --target clang-tidy-check",
+      "working_directory": ".",
+      "prerequisites": ["Configured and built unixlike-clang-19-debug-static-analysis preset"],
+      "source": "BUILD.md#static-analysis-and-formatting",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "clang-tidy-diff-check",
+      "category": "format_analysis",
+      "command": "cmake --build out/build/unixlike-clang-19-debug-static-analysis --target clang-tidy-diff-check",
+      "working_directory": ".",
+      "prerequisites": ["Configured and built unixlike-clang-19-debug-static-analysis preset"],
+      "source": "BUILD.md#static-analysis-and-formatting",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "configure-doxygen",
+      "category": "documentation",
+      "command": "cmake --preset unixlike-gcc-14-debug -DENABLE_DOXYGEN=ON",
+      "working_directory": ".",
+      "prerequisites": ["CMake 4.0.0 or newer", "GCC 14", "Doxygen and Graphviz"],
+      "source": "BUILD.md#doxygen",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "build-doxygen",
+      "category": "documentation",
+      "command": "cmake --build --preset build-unixlike-gcc-14-debug --target doxygen-docs",
+      "working_directory": ".",
+      "prerequisites": ["Configured unixlike-gcc-14-debug preset with ENABLE_DOXYGEN=ON"],
+      "source": "BUILD.md#doxygen",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "install-windows-debug",
+      "category": "package",
+      "command": "cmake --install out/build/windows-2022-msvc-debug --config Debug",
+      "working_directory": ".",
+      "prerequisites": ["Built windows-2022-msvc-debug preset"],
+      "source": "BUILD.md#packaging-or-release-artifacts",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    },
+    {
+      "name": "package-windows-debug",
+      "category": "package",
+      "command": "cpack --config out/build/windows-2022-msvc-debug/CPackConfig.cmake -C Debug -B out/package",
+      "working_directory": ".",
+      "prerequisites": ["Built windows-2022-msvc-debug preset"],
+      "source": "BUILD.md#packaging-or-release-artifacts",
+      "verification": "not_verified",
+      "verification_evidence": ""
+    }
+  ]
+}

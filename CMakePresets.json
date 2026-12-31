@@ -1,0 +1,16 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "include": [
+    "cmake/presets/base.json",
+    "cmake/presets/windows.json",
+    "cmake/presets/linux-gcc.json",
+    "cmake/presets/linux-clang.json",
+    "cmake/presets/special.json",
+    "cmake/presets/vcpkg.json"
+  ]
+}

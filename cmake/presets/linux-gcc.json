@@ -1,0 +1,194 @@
+{
+  "version": 7,
+  "include": [
+    "base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "unixlike-gcc-14-debug-minimal",
+      "displayName": "GCC 14 Debug - Minimal",
+      "description": "Target Unix-like OS with GCC 14, debug build type, and optional examples disabled",
+      "inherits": [
+        "conf-examples-off",
+        "conf-unixlike-common"
+      ],
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-14",
+        "CMAKE_CXX_COMPILER": "g++-14",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-gcc-15-debug-minimal",
+      "displayName": "GCC 15 Debug - Minimal",
+      "description": "Target Unix-like OS with GCC 15, debug build type, and optional examples disabled",
+      "inherits": [
+        "conf-examples-off",
+        "conf-unixlike-common"
+      ],
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-15",
+        "CMAKE_CXX_COMPILER": "g++-15",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-gcc-14-debug",
+      "displayName": "GCC 14 Debug",
+      "description": "Target Unix-like OS with the GCC 14 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-14",
+        "CMAKE_CXX_COMPILER": "g++-14",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-gcc-14-release",
+      "displayName": "GCC 14 Release",
+      "description": "Target Unix-like OS with the GCC 14 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-14",
+        "CMAKE_CXX_COMPILER": "g++-14",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "unixlike-gcc-15-debug",
+      "displayName": "GCC 15 Debug",
+      "description": "Target Unix-like OS with the GCC 15 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-15",
+        "CMAKE_CXX_COMPILER": "g++-15",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-gcc-15-release",
+      "displayName": "GCC 15 Release",
+      "description": "Target Unix-like OS with the GCC 15 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-15",
+        "CMAKE_CXX_COMPILER": "g++-15",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "unixlike-gcc-16-debug",
+      "displayName": "GCC 16 Debug",
+      "description": "Target Unix-like OS with the GCC 16 compiler, debug build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-16",
+        "CMAKE_CXX_COMPILER": "g++-16",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "unixlike-gcc-16-release",
+      "displayName": "GCC 16 Release",
+      "description": "Target Unix-like OS with the GCC 16 compiler, release build type",
+      "inherits": "conf-unixlike-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-16",
+        "CMAKE_CXX_COMPILER": "g++-16",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-unixlike-gcc-14-debug-minimal",
+      "displayName": "Linux GCC 14 Debug - Minimal",
+      "configurePreset": "unixlike-gcc-14-debug-minimal"
+    },
+    {
+      "name": "build-unixlike-gcc-15-debug-minimal",
+      "displayName": "Linux GCC 15 Debug - Minimal",
+      "configurePreset": "unixlike-gcc-15-debug-minimal"
+    },
+    {
+      "name": "build-unixlike-gcc-14-debug",
+      "displayName": "Linux GCC 14 Debug",
+      "configurePreset": "unixlike-gcc-14-debug"
+    },
+    {
+      "name": "build-unixlike-gcc-14-release",
+      "displayName": "Linux GCC 14 Release",
+      "configurePreset": "unixlike-gcc-14-release"
+    },
+    {
+      "name": "build-unixlike-gcc-15-debug",
+      "displayName": "Linux GCC 15 Debug",
+      "configurePreset": "unixlike-gcc-15-debug"
+    },
+    {
+      "name": "build-unixlike-gcc-15-release",
+      "displayName": "Linux GCC 15 Release",
+      "configurePreset": "unixlike-gcc-15-release"
+    },
+    {
+      "name": "build-unixlike-gcc-16-debug",
+      "displayName": "Linux GCC 16 Debug",
+      "configurePreset": "unixlike-gcc-16-debug"
+    },
+    {
+      "name": "build-unixlike-gcc-16-release",
+      "displayName": "Linux GCC 16 Release",
+      "configurePreset": "unixlike-gcc-16-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-unixlike-gcc-14-debug-minimal",
+      "displayName": "Linux GCC 14 Debug - Minimal",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-14-debug-minimal"
+    },
+    {
+      "name": "test-unixlike-gcc-15-debug-minimal",
+      "displayName": "Linux GCC 15 Debug - Minimal",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-15-debug-minimal"
+    },
+    {
+      "name": "test-unixlike-gcc-14-debug",
+      "displayName": "Linux GCC 14 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-14-debug"
+    },
+    {
+      "name": "test-unixlike-gcc-14-release",
+      "displayName": "Linux GCC 14 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-14-release"
+    },
+    {
+      "name": "test-unixlike-gcc-15-debug",
+      "displayName": "Linux GCC 15 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-15-debug"
+    },
+    {
+      "name": "test-unixlike-gcc-15-release",
+      "displayName": "Linux GCC 15 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-15-release"
+    },
+    {
+      "name": "test-unixlike-gcc-16-debug",
+      "displayName": "Linux GCC 16 Debug",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-16-debug"
+    },
+    {
+      "name": "test-unixlike-gcc-16-release",
+      "displayName": "Linux GCC 16 Release",
+      "inherits": "test-common",
+      "configurePreset": "unixlike-gcc-16-release"
+    }
+  ]
+}

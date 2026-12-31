@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "tier": "bronze",
+  "owner": "REPLACE_WITH_OWNER",
+  "scope": "REPLACE_WITH_PROJECT_SCOPE",
+  "rules": {
+    "project-guidance": {"status": "todo"},
+    "build": {"status": "todo"},
+    "tests": {"status": "todo"},
+    "formatting": {"status": "todo"},
+    "static-analysis": {"status": "todo"},
+    "ai-context": {"status": "todo"},
+    "architecture-approval": {"status": "todo"},
+    "architecture-dependencies": {"status": "todo"},
+    "maintainability": {"status": "todo"},
+    "ai-evaluation": {"status": "todo"},
+    "measurement-plan": {"status": "todo"},
+    "requirements": {"status": "todo"},
+    "clean-code": {"status": "todo"},
+    "performance": {"status": "todo"},
+    "traceability": {"status": "todo"},
+    "coverage": {"status": "todo"}
+  }
+}

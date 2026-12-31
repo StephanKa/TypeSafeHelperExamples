@@ -1,0 +1,49 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[{*.cpp,*.h,*.hpp,*.cc,*.cxx,*.ipp,*.tpp}]
+indent_style = space
+indent_size = 4
+max_line_length = 180
+
+[{CMakeLists.txt,*.cmake,*.cmake.in}]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.{sh,bash}]
+indent_style = space
+indent_size = 4
+
+[{*.json,*.jsonc,*.yaml,*.yml,.clang-format,.clang-tidy}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+indent_style = space
+indent_size = 2
+
+[{Dockerfile,*.dockerfile}]
+indent_style = space
+indent_size = 2
+
+[*.{proto,fbs,capnp,slint,qml,ld}]
+indent_style = space
+indent_size = 4
+
+[{Makefile,*.mk}]
+indent_style = tab
+
+[{*.bat,*.cmd,*.ps1}]
+end_of_line = crlf

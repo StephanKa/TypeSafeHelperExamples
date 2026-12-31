@@ -1,0 +1,49 @@
+{
+  "name": "cpp-example-project",
+  "version": "0.0.1",
+  "builtin-baseline": "5363acb796e576328288fae60c25304e227e9839",
+  "dependencies": [],
+  "overrides": [
+    {
+      "name": "fmt",
+      "version": "12.2.0#1"
+    },
+    {
+      "name": "spdlog",
+      "version": "1.17.0#1"
+    },
+    {
+      "name": "docopt",
+      "version-date": "2022-03-15#1"
+    },
+    {
+      "name": "catch2",
+      "version": "3.10.0"
+    }
+  ],
+  "features": {
+    "desktop": {
+      "description": "Dependencies used by the desktop starter executable",
+      "dependencies": [
+        "fmt",
+        "docopt",
+        "spdlog"
+      ]
+    },
+    "embedded": {
+      "description": "Shared dependency for the embedded example",
+      "dependencies": [
+        "fmt"
+      ]
+    },
+    "tests-catch2": {
+      "description": "Catch2 test suite",
+      "dependencies": [
+        "catch2"
+      ]
+    },
+    "slint": {
+      "description": "Slint example, fetched by CMake"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+#pragma once
+#include <cstdint>
+#include <string_view>
+#include <myproject/export.hpp>
+
+namespace myproject
+{
+/**
+ * @brief Provides the version components and full version string configured for the build.
+ */
+struct Version
+{
+    /// @brief The major component of the project version.
+    static constexpr std::uint32_t Major {@PROJECT_VERSION_MAJOR@};
+    /// @brief The minor component of the project version.
+    static constexpr std::uint32_t Minor {@PROJECT_VERSION_MINOR@};
+    /// @brief The patch component of the project version.
+    static constexpr std::uint32_t Patch {@PROJECT_VERSION_PATCH@};
+    /// @brief The Git commit hash associated with the build.
+    static constexpr std::string_view GitHash {"@GIT_HASH@"};
+    /// @brief The complete project version string.
+    static constexpr std::string_view String {"@PROJECT_VERSION@"};
+};
+
+/**
+ * @brief Returns the complete project version string.
+ *
+ * @return A non-owning view of the configured version string.
+ */
+MYPROJECT_CORE_EXPORT std::string_view version_string() noexcept;
+}
