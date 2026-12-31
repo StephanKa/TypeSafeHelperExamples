@@ -19,9 +19,9 @@ jobs:
     name: Pre-commit checks
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
@@ -35,7 +35,7 @@ jobs:
     name: Test docker images
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build docker-ci image
         shell: bash
@@ -53,9 +53,9 @@ jobs:
     name: Test project customizer
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
@@ -66,7 +66,7 @@ jobs:
     name: Linux, GCC 15, vcpkg
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-linux
         with:
@@ -91,7 +91,7 @@ jobs:
     name: Linux, Clang 22, vcpkg
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-linux
         with:
@@ -120,14 +120,14 @@ jobs:
       VCPKG_ROOT: ${{ github.workspace }}\out\vcpkg
       VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\out\vcpkg-cache
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: windows-vcpkg-${{ hashFiles('vcpkg.json') }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
@@ -158,7 +158,7 @@ jobs:
     name: ARM Cortex-M4, vcpkg
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-linux
         with:
@@ -186,9 +186,9 @@ jobs:
     name: Windows 2022, MSVC, C++20
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
@@ -214,7 +214,7 @@ jobs:
     name: Linux, Clang 22, CMake SBOM
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup-linux
         with:
@@ -232,7 +232,7 @@ jobs:
       - name: Test
         run: ctest --preset test-unixlike-clang-22-debug-sbom
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cmake-sbom
           path: |
@@ -260,7 +260,7 @@ jobs:
         cxx: [20]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: ./.github/actions/setup-linux
       with:
@@ -299,7 +299,7 @@ jobs:
         cxx: [17]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: ./.github/actions/setup-linux
       with:
@@ -334,7 +334,7 @@ jobs:
         cxx: [20]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: ./.github/actions/setup-linux
       with:
@@ -378,7 +378,7 @@ jobs:
         cxx: [20]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: ./.github/actions/setup-linux
       with:
@@ -408,7 +408,7 @@ jobs:
     name: ubuntu-24.04, Clang 22, ASan + LSan + UBSan
     runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: ./.github/actions/setup-linux
       with:
@@ -438,7 +438,7 @@ jobs:
     name: ubuntu-24.04, GCC 14, coverage
     runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: ./.github/actions/setup-linux
       with:
@@ -465,7 +465,7 @@ jobs:
         gcovr --root . --gcov-executable gcov-14 --filter src/ --print-summary \
               --xml coverage.xml out/build/unixlike-gcc-14-debug-minimal
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: coverage
         path: coverage.xml
@@ -477,9 +477,9 @@ jobs:
     name: macOS 15, AppleClang, C++20
     runs-on: macos-15
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.x"
 
