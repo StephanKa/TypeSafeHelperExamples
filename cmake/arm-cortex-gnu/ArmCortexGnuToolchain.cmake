@@ -1,5 +1,5 @@
 set(TARGET_TRIPLET "arm-none-eabi")
-set(ARM_COMPILER_VERSION 14.2.rel1)
+set(ARM_COMPILER_VERSION 16.2.rel1)
 set(ARM_COMPILER_PATH /opt/arm-gnu-toolchain-${ARM_COMPILER_VERSION}-x86_64-${TARGET_TRIPLET}/bin)
 # Without that flag CMake is not able to pass test compilation check
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)

@@ -22,3 +22,8 @@ traceability. Keep each record specific, approved, and reviewed.
 
 - Status: Approved
 - Category: maintenance
+
+### ENG-ARM-001 - Upgrade the Arm cross-compilation toolchain
+
+- Status: Approved
+- Category: maintenance

@@ -297,7 +297,7 @@ The callback also prints the five slowest commands to the console. Open the copi
 ## Troubleshooting
 
 - **Unexpected CMake version on Windows:** STM32CubeCLT can put CMake 3.28 earlier on `PATH`. CMake 3.28 is below the repository minimum; check `Get-Command cmake` and use CMake 4.0.0 or newer, or the CMake 4.4.3 installed by CI and the devcontainer.
-- **ARM cross-compilation:** the GNU toolchain preset expects `/opt/arm-gnu-toolchain-14.2.rel1`; use the documented Linux container or CI setup when that path is unavailable on the host.
+- **ARM cross-compilation:** the GNU toolchain preset expects `/opt/arm-gnu-toolchain-16.2.rel1-x86_64-arm-none-eabi`; use the documented Linux container or CI setup when that path is unavailable on the host.
 - **Conan imgui conflict:** `implot/0.17` requires `imgui/1.92.5`; keep the direct imgui requirement in `conanfile.py` aligned with it.
 
 ## Packaging Or Release Artifacts
