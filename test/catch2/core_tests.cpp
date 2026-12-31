@@ -19,7 +19,4 @@ TEST_CASE("Factorials are computed", "[factorial]")
     REQUIRE(factorial(10) == 3628800);
 }
 
-TEST_CASE("Project version is available from the compiled core library", "[version]")
-{
-    REQUIRE(myproject::version_string() == myproject::Version::String);
-}
+TEST_CASE("Project version is available from the compiled core library", "[version]") { REQUIRE(myproject::version_string() == myproject::Version::String); }
