@@ -65,7 +65,7 @@ class CppExampleProjectConan(ConanFile):
         self.tool_requires("cmake/[>=4.3]")
         self.tool_requires("ninja/[>=1.11.0]")
         if self.settings.arch != "armv7":
-            self.test_requires("catch2/3.10.0")
+            self.test_requires("catch2/3.16.1")
 
     # 5. call for conan install
     def layout(self):

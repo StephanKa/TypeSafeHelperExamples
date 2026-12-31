@@ -43,6 +43,11 @@ traceability. Keep each record specific, approved, and reviewed.
 - Status: Approved
 - Category: maintenance
 
+### ENG-DEPS-004 - Update Catch2 dependency versions
+
+- Status: Approved
+- Category: maintenance
+
 ### ENG-CI-003 - Remove the macOS CI job
 
 - Status: Approved
