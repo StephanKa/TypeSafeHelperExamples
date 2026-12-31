@@ -27,3 +27,8 @@ traceability. Keep each record specific, approved, and reviewed.
 
 - Status: Approved
 - Category: maintenance
+
+### ENG-CI-003 - Remove the macOS CI job
+
+- Status: Approved
+- Category: maintenance
