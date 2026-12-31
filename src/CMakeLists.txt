@@ -8,11 +8,16 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 add_subdirectory(core)
+add_subdirectory(deadline)
 add_subdirectory(units)
 add_subdirectory(execution_context)
 add_subdirectory(resource_budget)
 add_subdirectory(persistent_storage)
 add_subdirectory(validated_configuration)
+add_subdirectory(typed_flags)
+add_subdirectory(strong)
+add_subdirectory(state_machine)
+add_subdirectory(hardware)
 
 add_executable(physical_units_example "${PROJECT_SOURCE_DIR}/examples/physical_units/main.cpp")
 target_link_libraries(
@@ -64,6 +69,20 @@ target_link_libraries(
             myproject::project_warnings)
 if(ENABLE_TESTING)
     add_test(NAME example.validated_configuration COMMAND validated_configuration_example)
+endif()
+
+add_executable(type_safe_helpers_example "${PROJECT_SOURCE_DIR}/examples/type_safe_helpers/main.cpp")
+target_compile_features(type_safe_helpers_example PRIVATE cxx_std_20)
+target_link_libraries(
+    type_safe_helpers_example
+    PRIVATE myproject::deadline
+            myproject::typed_flags
+            myproject::strong
+            myproject::state_machine
+            myproject::hardware
+            myproject::project_warnings)
+if(ENABLE_TESTING)
+    add_test(NAME example.type_safe_helpers COMMAND type_safe_helpers_example)
 endif()
 
 # Optional examples as "<subdirectory>:<option>" pairs

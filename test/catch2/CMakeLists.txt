@@ -30,7 +30,8 @@ add_executable(
     units_tests.cpp
     execution_context_tests.cpp
     persistent_storage_tests.cpp
-    validated_configuration_tests.cpp)
+    validated_configuration_tests.cpp
+    type_safe_helpers_tests.cpp)
 target_link_libraries(
     catch_tests
     PRIVATE myproject::project_warnings
@@ -40,6 +41,11 @@ target_link_libraries(
             myproject::execution_context
             myproject::persistent_storage
             myproject::validated_configuration
+            myproject::deadline
+            myproject::typed_flags
+            myproject::strong
+            myproject::state_machine
+            myproject::hardware
             Catch2::Catch2WithMain)
 copy_core_runtime(catch_tests)
 add_catch_tests(

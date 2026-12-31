@@ -7,11 +7,16 @@ set(_package_version "${PROJECT_NAME}ConfigVersion.cmake")
 
 install(
     TARGETS myproject_core
+            myproject_deadline
             myproject_units
             myproject_execution_context
             myproject_resource_budget
             myproject_persistent_storage
             myproject_validated_configuration
+            myproject_typed_flags
+            myproject_strong
+            myproject_state_machine
+            myproject_hardware
     EXPORT "${_package_targets}"
     FILE_SET
     HEADERS

@@ -8,7 +8,9 @@ The repository's existing CMake project and C++ identifiers remain
 `myproject`. Host builds expose the CMake package `myproject` and the targets
 `myproject::core`, `myproject::units`, `myproject::execution_context`,
 `myproject::resource_budget`, `myproject::persistent_storage`, and
-`myproject::validated_configuration`.
+`myproject::validated_configuration`, `myproject::deadline`,
+`myproject::typed_flags`, `myproject::strong`, `myproject::state_machine`,
+and `myproject::hardware`.
 Cross-compiling ARM builds use a separate embedded example path and do not
 build or install these host library targets.
 
@@ -180,6 +182,92 @@ target_link_libraries(your_target PRIVATE myproject::units)
 The target requires C++23. The host default C++ standard is C++20, and it can
 be changed with `-DCXX_STANDARD=<standard>`. The core target independently
 requires C++17.
+
+## Time And Deadlines
+
+Include `<myproject/deadline.hpp>` and link `myproject::deadline`. A tick and
+duration carry a clock tag, so values from different clocks cannot be mixed.
+Arithmetic wraps with the counter representation and deadline comparisons use
+the half-range rule:
+
+```cpp
+struct SysTickClock {};
+using SysTick = myproject::deadline::Tick<SysTickClock>;
+using SysDuration = myproject::deadline::Duration<SysTickClock>;
+
+constexpr SysTick now{16};
+constexpr SysTick deadline{0xfffffff0u};
+static_assert(now.reached(deadline));
+static_assert((now + SysDuration{32}).value() == 48);
+```
+
+## Typed Flags
+
+Include `<myproject/typed_flags.hpp>` and link `myproject::typed_flags`.
+`Flags<Enum, Storage>` keeps enum values in one domain and supports typed
+combination, removal, intersection, and queries:
+
+```cpp
+enum class UartError : std::uint32_t { parity = 1, overrun = 2 };
+using UartErrors = myproject::typed_flags::Flags<UartError>;
+
+constexpr UartErrors errors =
+    UartErrors{UartError::parity} | UartError::overrun;
+static_assert(errors.has(UartError::overrun));
+```
+
+## Strong Values
+
+Include `<myproject/strong.hpp>` and link `myproject::strong`. A strong value
+accepts only the exact underlying type, so implicit narrowing or type mixing
+does not occur:
+
+```cpp
+struct ChannelTag {};
+using Channel = myproject::strong::Strong<int, ChannelTag>;
+
+constexpr Channel channel{2};
+static_assert(channel.get() == 2);
+// Channel{2.0}; // error: double is not int
+```
+
+## Checked State Machines
+
+Include `<myproject/state_machine.hpp>` and link `myproject::state_machine`.
+Transition tables can be checked for one row per state/event pair and for
+reachability from an initial state:
+
+```cpp
+enum class State { idle, busy };
+enum class Event { start, done };
+using Row = myproject::state_machine::Transition<State, Event>;
+
+constexpr std::array<Row, 4> table{
+    Row{State::idle, Event::start, State::busy},
+    Row{State::idle, Event::done, State::idle},
+    Row{State::busy, Event::start, State::busy},
+    Row{State::busy, Event::done, State::idle},
+};
+
+static_assert(myproject::state_machine::complete<State, Event, 2, 2>(table));
+static_assert(myproject::state_machine::reachable<State, Event, 2>(State::idle, table));
+```
+
+## Testable Hardware Access
+
+Include `<myproject/hardware.hpp>` and link `myproject::hardware`. The header
+provides concepts for output pins, input pins, SPI, I2C, and DMA buffers plus
+mock implementations for host tests:
+
+```cpp
+template<myproject::hardware::OutputPin P>
+void ledOn(P &pin) {
+    pin.set(true);
+}
+
+myproject::hardware::MockOutputPin led;
+ledOn(led);
+```
 
 ## Execution Context Tokens
 
@@ -452,7 +540,9 @@ wiring after confirmation. Use `--dry-run` to inspect prune changes first.
 Host builds can enable the Slint example with
 `CPP_STARTER_USE_SLINT`. The physical-units, execution-context, resource-budget,
 persistent-storage, validated-configuration, and pin-allocation examples are
-always included in host source builds.
+always included in host source builds. The type-safe time, typed flags,
+strong values, state-machine, and hardware-concept examples are also included
+through the `type_safe_helpers_example` executable.
 Cross-compiling builds replace the host source tree with the ARM example when
 `CPP_STARTER_USE_EMBEDDED_TOOLCHAIN=ON`.
 
@@ -465,7 +555,9 @@ On a host build, the install/export step creates the `myproject` CMake package
 with its classic config files under `<install-libdir>/cmake/myproject`. The
 exported targets are `myproject::core`, `myproject::units`,
 `myproject::execution_context`, `myproject::resource_budget`,
-`myproject::persistent_storage`, and `myproject::validated_configuration`.
+`myproject::persistent_storage`, `myproject::validated_configuration`,
+`myproject::deadline`, `myproject::typed_flags`, `myproject::strong`,
+`myproject::state_machine`, and `myproject::hardware`.
 
 To install a build into its configured install tree:
 
@@ -490,6 +582,11 @@ CMake config. CMake 4.3 or newer also validates CPS package lookup.
 | `src/resource_budget/` | Header-only `myproject::resource_budget` library |
 | `src/persistent_storage/` | Header-only `myproject::persistent_storage` library |
 | `src/validated_configuration/` | Header-only `myproject::validated_configuration` library |
+| `src/deadline/` | Header-only `myproject::deadline` library |
+| `src/typed_flags/` | Header-only `myproject::typed_flags` library |
+| `src/strong/` | Header-only `myproject::strong` library |
+| `src/state_machine/` | Header-only `myproject::state_machine` library |
+| `src/hardware/` | Header-only `myproject::hardware` library |
 | `examples/physical_units/` | Physical-units executable |
 | `examples/execution_context/` | Execution-context executable |
 | `examples/resource_budget/` | Resource-budget executable |

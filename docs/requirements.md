@@ -10,7 +10,7 @@
 
 - Applicable architecture and interface references: [Repository architecture](../AGENTS.md), [source modules](../src/CMakeLists.txt), [test suite](../test/CMakeLists.txt), and [build workflow](../BUILD.md)
 
-This document records requirements derived from the implemented host and optional example surfaces. All requirements remain Proposed until the repository owner approves them.
+This document records requirements derived from the implemented host and optional example surfaces. Existing implementation-derived requirements remain Proposed until the repository owner approves them. The explicitly approved type-safety feature below is recorded as Approved.
 
 ## Features and Options
 
@@ -25,6 +25,7 @@ This document records requirements derived from the implemented host and optiona
 | `FEAT-PACKAGING` | Package consumers | Mandatory | [STK-007](#stk-007) | Make host libraries available through CMake package consumers. |
 | `FEAT-EMBEDDED` | ARM embedded example | Optional | [STK-008](#stk-008) | Build the Cortex-M4 example only when the embedded toolchain option is selected. |
 | `FEAT-SLINT` | Slint UI example | Optional | [STK-009](#stk-009) | Build the Slint example only when the Slint option is selected. |
+| `FEAT-TYPESAFE` | Embedded type-safety helpers | Mandatory | [STK-010](#stk-010) | Provide wrap-safe deadlines, typed flags, strong values, checked state machines, and hardware mock concepts. |
 
 ## Stakeholder Requirements
 
@@ -126,6 +127,17 @@ This document records requirements derived from the implemented host and optiona
 - Verification: Inspection of example option wiring and configure/build results for the Slint preset.
 - Status: Proposed
 - Rationale: Slint is an optional UI dependency and must not change the mandatory baseline.
+
+<a id="stk-010"></a>
+### STK-010 - Provide reusable embedded type-safety helpers
+
+- Statement: The repository shall provide reusable helpers that prevent clock-domain mixing, enum-domain flag mixing, exact-type wrapping mistakes, incomplete state-machine tables, and unstructured hardware driver dependencies.
+- Pattern: Ubiquitous
+- Parent: None
+- Feature/Option: `FEAT-TYPESAFE` (Mandatory)
+- Verification: Compile-time static assertions and runtime Catch2/package-consumer tests.
+- Status: Approved
+- Rationale: Embedded type-safety helpers should make invalid API combinations fail before hardware integration.
 
 ## System Requirements
 
@@ -285,6 +297,18 @@ This document records requirements derived from the implemented host and optiona
 - Status: Proposed
 - Rationale: Slint is guarded independently from the host library baseline.
 
+<a id="sys-014"></a>
+### SYS-014 - Provide coherent type-safety helper modules
+
+- Statement: The host build shall provide deadline, typed-flags, strong-value, state-machine, and hardware-concept modules with CMake targets and package-consumer coverage.
+- Pattern: Ubiquitous
+- Parent: [STK-010](#stk-010)
+- Feature/Option: `FEAT-TYPESAFE` (Mandatory)
+- Allocated to: Deadline, typed-flags, strong-value, state-machine, and hardware modules
+- Verification: Compile-time tests, runtime Catch2 tests, standalone examples, and package-consumer builds.
+- Status: Approved
+- Rationale: The helper modules form one mandatory type-safety feature surface with consistent CMake integration.
+
 ## Subsystem Requirements
 
 <a id="sub-core-001"></a>
@@ -443,6 +467,18 @@ This document records requirements derived from the implemented host and optiona
 - Status: Proposed
 - Rationale: Slint remains isolated behind an explicit CMake option.
 
+<a id="sub-typesafe-001"></a>
+### SUB-TYPESAFE-001 - Implement mandatory type-safety helper modules
+
+- Statement: The type-safety subsystem shall implement and export the deadline, typed-flags, strong-value, state-machine, and hardware modules for host consumers.
+- Pattern: Ubiquitous
+- Parent: [SYS-014](#sys-014)
+- Feature/Option: `FEAT-TYPESAFE` (Mandatory)
+- Allocated to: Deadline, typed-flags, strong-value, state-machine, and hardware modules
+- Verification: Build and run `type_safe_helpers_tests.cpp`, the type-safe helpers example, and the package-consumer executable.
+- Status: Approved
+- Rationale: Header-only modules can be tested independently while sharing the repository's CMake package integration.
+
 ## Traceability
 
 ### System-to-Subsystem Requirements Overview
@@ -462,6 +498,7 @@ This document records requirements derived from the implemented host and optiona
 | [SYS-011](#sys-011) | [SUB-PACKAGING-001](#sub-packaging-001) |
 | [SYS-012](#sys-012) | [SUB-EMBEDDED-001](#sub-embedded-001) |
 | [SYS-013](#sys-013) | [SUB-SLINT-001](#sub-slint-001) |
+| [SYS-014](#sys-014) | [SUB-TYPESAFE-001](#sub-typesafe-001) |
 
 ### Parent-Child Traceability
 
@@ -476,6 +513,7 @@ This document records requirements derived from the implemented host and optiona
 | [STK-007](#stk-007) | [SYS-011](#sys-011) | Allocates consumer integration to CMake packaging. |
 | [STK-008](#stk-008) | [SYS-012](#sys-012) | Allocates the optional embedded selection path. |
 | [STK-009](#stk-009) | [SYS-013](#sys-013) | Allocates the optional Slint selection path. |
+| [STK-010](#stk-010) | [SYS-014](#sys-014) | Covers the reusable embedded type-safety helper feature. |
 | [SYS-001](#sys-001) | [SUB-CORE-001](#sub-core-001) | Factorial behavior is implemented in the core subsystem. |
 | [SYS-002](#sys-002) | [SUB-CORE-002](#sub-core-002) | Version behavior is implemented in the core subsystem. |
 | [SYS-003](#sys-003) | [SUB-UNITS-001](#sub-units-001) | Quantity constraints are allocated to the units implementation. |
@@ -489,6 +527,7 @@ This document records requirements derived from the implemented host and optiona
 | [SYS-011](#sys-011) | [SUB-PACKAGING-001](#sub-packaging-001) | Target export is allocated to CMake packaging. |
 | [SYS-012](#sys-012) | [SUB-EMBEDDED-001](#sub-embedded-001) | Cross-build selection is allocated to the embedded subsystem. |
 | [SYS-013](#sys-013) | [SUB-SLINT-001](#sub-slint-001) | Optional UI selection is allocated to the Slint subsystem. |
+| [SYS-014](#sys-014) | [SUB-TYPESAFE-001](#sub-typesafe-001) | Helper modules are allocated to the type-safety subsystem. |
 
 ### System Verification Traceability
 
@@ -507,6 +546,7 @@ This document records requirements derived from the implemented host and optiona
 | [SYS-011](#sys-011) | [SUB-PACKAGING-001](#sub-packaging-001) | [package consumer CMake](../test/package_consumer/CMakeLists.txt) |
 | [SYS-012](#sys-012) | [SUB-EMBEDDED-001](#sub-embedded-001) | No related tests; verify by inspection and the ARM cross-build preset. |
 | [SYS-013](#sys-013) | [SUB-SLINT-001](#sub-slint-001) | No related tests; verify by inspection and an enabled Slint configure/build. |
+| [SYS-014](#sys-014) | [SUB-TYPESAFE-001](#sub-typesafe-001) | [type_safe_helpers_tests.cpp](../test/catch2/type_safe_helpers_tests.cpp), [type_safe_helpers.cpp](../test/package_consumer/type_safe_helpers.cpp), [type_safe_helpers main example](../examples/type_safe_helpers/main.cpp) |
 
 ## Open Questions
 

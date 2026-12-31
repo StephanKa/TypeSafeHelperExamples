@@ -62,3 +62,13 @@ target_link_libraries(persistent_storage_consumer PRIVATE myproject::persistent_
 
 add_executable(validated_configuration_consumer validated_configuration.cpp)
 target_link_libraries(validated_configuration_consumer PRIVATE myproject::validated_configuration)
+
+add_executable(type_safe_helpers_consumer type_safe_helpers.cpp)
+target_compile_features(type_safe_helpers_consumer PRIVATE cxx_std_20)
+target_link_libraries(
+    type_safe_helpers_consumer
+    PRIVATE myproject::deadline
+            myproject::typed_flags
+            myproject::strong
+            myproject::state_machine
+            myproject::hardware)

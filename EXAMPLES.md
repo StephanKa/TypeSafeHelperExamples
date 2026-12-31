@@ -223,6 +223,9 @@ void demo() {
 
 ## 9. Checked state machines
 
+This idea is implemented by `myproject::state_machine`. It provides
+compile-time completeness and reachability checks plus runtime transition lookup.
+
 Verify the transition table at compile time: every state handles every event. For runtime behaviour, a library such as [Boost].SML is an alternative.
 
 ```cpp
@@ -283,6 +286,9 @@ Link `myproject::resource_budget` and see the [resource budget guide](README.md#
 for integration and measurement limits.
 
 ## 11. Time and deadlines
+
+This idea is implemented by `myproject::deadline`. It separates clock domains
+and provides wrap-safe tick arithmetic and deadline checks.
 
 One tick type per clock source, with wrap-safe comparison. Valid while the two points are less than half the counter range apart.
 
@@ -538,6 +544,9 @@ void m4() { box.receive(CoreToken<M4>{}); }
 
 ## 21. Safe wrappers for int, float, bool
 
+This idea is implemented by `myproject::strong`, which accepts only the exact
+underlying type for a tagged value.
+
 A tag makes each meaning its own type, and only the exact underlying type is accepted.
 
 ```cpp
@@ -563,6 +572,9 @@ void demo() { configure(Channel{2}, Gain{1.5f}, Invert::yes); }
 ```
 
 ## 22. Typed bit flags
+
+This idea is implemented by `myproject::typed_flags`. Flags remain tied to
+their enum domain and storage representation.
 
 Only flags of the same domain can be combined.
 
@@ -767,6 +779,9 @@ void set_motor(Speed<Safety>) {}
 ```
 
 ## 31. Testable hardware access
+
+This idea is implemented by `myproject::hardware`, including concepts and mock
+implementations for GPIO, SPI, I2C, and DMA buffers.
 
 Mock and real driver must satisfy the same concept.
 

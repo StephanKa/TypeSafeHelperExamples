@@ -7,6 +7,7 @@ Dated sections before the first release summarize notable Git history.
 
 ### Added
 
+- Header-only deadline, typed-flags, strong-value, state-machine, and hardware-concept libraries with Catch2 and package-consumer coverage.
 - An opt-in architecture-spec assistant skill and CMake dependency checker.
 - Commit-message traceability checking with a local hook and GitHub/GitLab CI gates.
 - Project customizer support for host build options, ARM Cortex-M4 presets, and prune-mode removal of project requirements and traceability gates.
