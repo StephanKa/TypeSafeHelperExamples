@@ -2,7 +2,7 @@
 # Build and test environment for CI
 # =================================
 
-FROM ubuntu:24.04 as cpp-docker-common
+FROM ubuntu:26.04 as cpp-docker-common
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG CLANG_COMPILER_VERSION=19
