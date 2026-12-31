@@ -1,0 +1,19 @@
+# Approved Maintenance Change Requests
+
+This registry authorizes narrowly scoped maintenance exceptions to commit
+traceability. Keep each record specific, approved, and reviewed.
+
+### ENG-TRACE-001 - Adopt commit traceability gates
+
+- Status: Approved
+- Category: maintenance
+
+### ENG-BOOTSTRAP-001 - Integrate bootstrap tooling update
+
+- Status: Approved
+- Category: maintenance
+
+### ENG-README-001 - Rework project README
+
+- Status: Approved
+- Category: maintenance
