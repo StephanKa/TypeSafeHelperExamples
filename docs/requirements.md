@@ -494,8 +494,8 @@ This document records requirements derived from the implemented host and optiona
 
 | System Requirement | Subsystem Requirements | Related Tests |
 | --- | --- | --- |
-| [SYS-001](#sys-001) | [SUB-CORE-001](#sub-core-001) | [tests.cpp](../test/catch2/tests.cpp), [constexpr_tests.cpp](../test/catch2/constexpr_tests.cpp) |
-| [SYS-002](#sys-002) | [SUB-CORE-002](#sub-core-002) | [tests.cpp](../test/catch2/tests.cpp), [core_only.cpp](../test/package_consumer/core_only.cpp) |
+| [SYS-001](#sys-001) | [SUB-CORE-001](#sub-core-001) | [core_tests.cpp](../test/catch2/core_tests.cpp) |
+| [SYS-002](#sys-002) | [SUB-CORE-002](#sub-core-002) | [core_tests.cpp](../test/catch2/core_tests.cpp), [core_only.cpp](../test/package_consumer/core_only.cpp) |
 | [SYS-003](#sys-003) | [SUB-UNITS-001](#sub-units-001) | [units_tests.cpp](../test/catch2/units_tests.cpp) |
 | [SYS-004](#sys-004) | [SUB-UNITS-002](#sub-units-002) | [units_tests.cpp](../test/catch2/units_tests.cpp) |
 | [SYS-005](#sys-005) | [SUB-CONTEXT-001](#sub-context-001) | [execution_context_tests.cpp](../test/catch2/execution_context_tests.cpp), [execution_context.cpp](../test/package_consumer/execution_context.cpp) |
