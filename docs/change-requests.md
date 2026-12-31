@@ -27,3 +27,8 @@ traceability. Keep each record specific, approved, and reviewed.
 
 - Status: Approved
 - Category: maintenance
+
+### ENG-DEPS-002 - Update the Docker Ubuntu base image
+
+- Status: Approved
+- Category: maintenance
