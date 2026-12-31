@@ -1,4 +1,6 @@
-add_library(myproject_validated_configuration INTERFACE)
+add_library(
+    myproject_validated_configuration
+    INTERFACE)
 add_library(
     myproject::validated_configuration
     ALIAS

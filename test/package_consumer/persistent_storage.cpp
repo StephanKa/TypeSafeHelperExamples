@@ -5,7 +5,9 @@ namespace {
 namespace storage = myproject::persistent_storage;
 
 struct ConfigV1
-{ std::uint32_t m_baud; };
+{
+    std::uint32_t m_baud;
+};
 struct ConfigV2
 {
     std::uint32_t m_baud;

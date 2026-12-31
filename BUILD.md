@@ -229,6 +229,8 @@ Run the repository formatting and configuration checks with pre-commit:
 pre-commit run --all-files
 ```
 
+CI also runs these pre-commit checks on all tracked files. Its static-analysis job uses clang-tidy 22.
+
 Run formatting and clang-tidy helper targets from the configured build directory:
 
 ```powershell

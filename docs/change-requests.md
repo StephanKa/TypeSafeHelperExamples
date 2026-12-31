@@ -17,3 +17,8 @@ traceability. Keep each record specific, approved, and reviewed.
 
 - Status: Approved
 - Category: maintenance
+
+### ENG-CI-001 - Enforce CI checks and format tracked files
+
+- Status: Approved
+- Category: maintenance

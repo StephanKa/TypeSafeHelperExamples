@@ -26,7 +26,9 @@ struct ToDutyCycle
 namespace pwm {
 
     struct Config
-    { PwmCount maximum; };
+    {
+        PwmCount maximum;
+    };
 
     [[nodiscard]] constexpr auto makeConverter(PwmCount maximum)
     {

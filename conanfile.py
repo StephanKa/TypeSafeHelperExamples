@@ -106,4 +106,3 @@ class CppExampleProjectConan(ConanFile):
         cmake = CMake(self)
         cmake.configure()
         cmake.build()
-

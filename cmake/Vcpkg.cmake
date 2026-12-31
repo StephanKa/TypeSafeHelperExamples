@@ -100,4 +100,3 @@ unset(_test_pair)
 unset(_test_pair_list)
 unset(_vcpkg_test_feature)
 unset(_test_option)
-

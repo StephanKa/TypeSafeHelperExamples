@@ -1,4 +1,6 @@
-add_library(myproject_persistent_storage INTERFACE)
+add_library(
+    myproject_persistent_storage
+    INTERFACE)
 add_library(
     myproject::persistent_storage
     ALIAS

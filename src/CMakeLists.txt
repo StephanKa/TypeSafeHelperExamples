@@ -96,4 +96,3 @@ unset(_example)
 unset(_example_pair)
 unset(_example_dir)
 unset(_example_option)
-

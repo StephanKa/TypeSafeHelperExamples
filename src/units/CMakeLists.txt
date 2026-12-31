@@ -1,4 +1,6 @@
-add_library(myproject_units INTERFACE)
+add_library(
+    myproject_units
+    INTERFACE)
 add_library(
     myproject::units
     ALIAS

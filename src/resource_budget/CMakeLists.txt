@@ -1,4 +1,6 @@
-add_library(myproject_resource_budget INTERFACE)
+add_library(
+    myproject_resource_budget
+    INTERFACE)
 add_library(
     myproject::resource_budget
     ALIAS

@@ -6,7 +6,11 @@ set(_package_config "${PROJECT_NAME}Config.cmake")
 set(_package_version "${PROJECT_NAME}ConfigVersion.cmake")
 
 install(
-    TARGETS myproject_core myproject_units myproject_execution_context myproject_resource_budget myproject_persistent_storage
+    TARGETS myproject_core
+            myproject_units
+            myproject_execution_context
+            myproject_resource_budget
+            myproject_persistent_storage
             myproject_validated_configuration
     EXPORT "${_package_targets}"
     FILE_SET

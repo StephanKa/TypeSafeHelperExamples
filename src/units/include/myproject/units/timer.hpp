@@ -9,7 +9,9 @@ namespace myproject::units {
 namespace timer {
 
     struct Config
-    { std::uint32_t ticksPerSecond; };
+    {
+        std::uint32_t ticksPerSecond;
+    };
 
     [[nodiscard]] constexpr auto makeConverter(std::uint32_t ticksPerSecond)
     {

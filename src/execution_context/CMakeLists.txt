@@ -1,4 +1,6 @@
-add_library(myproject_execution_context INTERFACE)
+add_library(
+    myproject_execution_context
+    INTERFACE)
 add_library(
     myproject::execution_context
     ALIAS

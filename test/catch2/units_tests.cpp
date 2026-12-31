@@ -88,7 +88,9 @@ struct MissingSensor
 {
 };
 struct NonEmptyTag
-{ int value; };
+{
+    int value;
+};
 
 using Tick = Quantity<struct TickTag, std::uint16_t>;
 using Temperature = Quantity<struct TemperatureTag, std::int32_t>;

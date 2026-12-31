@@ -38,10 +38,20 @@ add_executable(
     time_only.cpp
     timer_only.cpp
     voltage_only.cpp)
-target_link_libraries(package_consumer PRIVATE myproject::core myproject::units)
+target_link_libraries(
+    package_consumer
+    PRIVATE myproject::core
+            myproject::units)
 
 add_executable(execution_context_consumer execution_context.cpp)
-set_target_properties(execution_context_consumer PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+set_target_properties(
+    execution_context_consumer
+    PROPERTIES CXX_STANDARD
+               17
+               CXX_STANDARD_REQUIRED
+               YES
+               CXX_EXTENSIONS
+               NO)
 target_link_libraries(execution_context_consumer PRIVATE myproject::execution_context)
 
 add_executable(resource_budget_consumer resource_budget.cpp)

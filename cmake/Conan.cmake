@@ -26,8 +26,7 @@ endif()
 foreach(
     _pair
     IN
-    ITEMS          "use_slint:CPP_STARTER_USE_SLINT"
-)
+    ITEMS "use_slint:CPP_STARTER_USE_SLINT")
     string(
         REPLACE ":"
                 ";"
