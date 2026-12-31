@@ -129,6 +129,6 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 if(ENABLE_TESTING)
-    message(STATUS "Building Tests. Be sure to check out test/constexpr_tests for constexpr testing")
+    message(STATUS "Building Tests")
     add_subdirectory(test)
 endif()
