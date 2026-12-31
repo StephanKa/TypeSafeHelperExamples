@@ -38,6 +38,11 @@ traceability. Keep each record specific, approved, and reviewed.
 - Status: Approved
 - Category: maintenance
 
+### ENG-DEPS-003 - Update GitHub Actions for cache and setup
+
+- Status: Approved
+- Category: maintenance
+
 ### ENG-CI-003 - Remove the macOS CI job
 
 - Status: Approved

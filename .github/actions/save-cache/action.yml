@@ -17,7 +17,7 @@ runs:
     # Paths must stay identical to .github/actions/setup-linux
     - name: Save dependency and compiler caches
       if: env.CACHE_PRIMARY_KEY != ''
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v6
       with:
         path: |
           ~/.conan2

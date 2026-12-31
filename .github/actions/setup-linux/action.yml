@@ -31,7 +31,7 @@ runs:
   steps:
     # Paths must stay identical to .github/actions/save-cache
     - name: Restore dependency and compiler caches
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       with:
         path: |
           ~/.conan2
@@ -56,7 +56,7 @@ runs:
           echo "CCACHE_MAXSIZE=500M"
         } >> "$GITHUB_ENV"
 
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: "3.x"
 
