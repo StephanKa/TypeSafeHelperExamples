@@ -14,9 +14,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  EXAMPLES_OFF: -DCPP_STARTER_USE_SLINT=OFF
-
 jobs:
   pre-commit:
     name: Pre-commit checks
@@ -227,7 +224,7 @@ jobs:
           packages: clang-22 llvm-22
 
       - name: Configure via CMake
-        run: cmake --preset unixlike-clang-22-debug-sbom -DCXX_STANDARD=20 $EXAMPLES_OFF
+        run: cmake --preset unixlike-clang-22-debug-sbom -DCXX_STANDARD=20
 
       - name: Build
         run: cmake --build --preset build-unixlike-clang-22-debug-sbom
@@ -274,7 +271,7 @@ jobs:
 
     - name: Configure via CMake
       shell: bash
-      run: cmake --preset unixlike-${{ matrix.compiler.preset }}-${{ matrix.buildtype }} -DCXX_STANDARD=${{ matrix.cxx }} $EXAMPLES_OFF
+      run: cmake --preset unixlike-${{ matrix.compiler.preset }}-${{ matrix.buildtype }} -DCXX_STANDARD=${{ matrix.cxx }}
 
     - name: Build
       shell: bash
@@ -283,42 +280,6 @@ jobs:
     - name: Test
       shell: bash
       run: ctest --preset test-unixlike-${{ matrix.compiler.preset }}-${{ matrix.buildtype }}
-
-    - uses: ./.github/actions/save-cache
-      if: always()
-
-  linux-examples:
-    name: ubuntu-24.04, GCC 14, C++20, example ${{ matrix.example }}
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        example:
-          - SLINT
-        include:
-          - example: SLINT
-            pkgs: libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libfontconfig1-dev libxkbcommon-dev
-
-    steps:
-    - uses: actions/checkout@v4
-
-    - uses: ./.github/actions/setup-linux
-      with:
-        cache-key: gcc-14-example-${{ matrix.example }}
-        fallback-cache-key: 20-gcc-14-debug
-        packages: gcc-14 g++-14 ${{ matrix.pkgs }}
-
-    - name: Configure via CMake
-      shell: bash
-      run: cmake --preset unixlike-gcc-14-debug -DCXX_STANDARD=20 $EXAMPLES_OFF -DCPP_STARTER_USE_${{ matrix.example }}=ON
-
-    - name: Build
-      shell: bash
-      run: cmake --build --preset build-unixlike-gcc-14-debug
-
-    - name: Test
-      shell: bash
-      run: ctest --preset test-unixlike-gcc-14-debug
 
     - uses: ./.github/actions/save-cache
       if: always()
@@ -348,7 +309,7 @@ jobs:
 
     - name: Configure via CMake
       shell: bash
-      run: cmake --preset unixlike-${{ matrix.compiler.preset }}-${{ matrix.buildtype }} -DCXX_STANDARD=${{ matrix.cxx }} $EXAMPLES_OFF
+      run: cmake --preset unixlike-${{ matrix.compiler.preset }}-${{ matrix.buildtype }} -DCXX_STANDARD=${{ matrix.cxx }}
 
     - name: Build
       shell: bash
@@ -397,7 +358,7 @@ jobs:
 
     - name: Configure via CMake
       shell: bash
-      run: cmake --preset unixlike-${{ matrix.compiler.preset }}-${{ matrix.buildtype }}-static-analysis -DCXX_STANDARD=${{ matrix.cxx }} -DCLANG_TIDY_BINARY:STRING=${{ matrix.compiler.tidy }} $EXAMPLES_OFF
+      run: cmake --preset unixlike-${{ matrix.compiler.preset }}-${{ matrix.buildtype }}-static-analysis -DCXX_STANDARD=${{ matrix.cxx }} -DCLANG_TIDY_BINARY:STRING=${{ matrix.compiler.tidy }}
 
     - name: Build
       shell: bash

@@ -11,7 +11,6 @@ Both managers consume the same `CPP_STARTER_USE_*` CMake options, declared befor
 | CMake option | Conan option | vcpkg feature |
 |---|---|---|
 | `CPP_STARTER_USE_EMBEDDED_TOOLCHAIN` | No matching recipe option; selected by the ARM cross-build configuration | `embedded` |
-| `CPP_STARTER_USE_SLINT` | `use_slint` | `slint` (empty; uses FetchContent) |
 | `CPP_STARTER_USE_CATCH2` | test requirement | `tests-catch2` |
 
 The `desktop` vcpkg feature supplies `fmt`, `spdlog`, and `docopt` for host builds. It is omitted for embedded cross builds. The `embedded` feature supplies `fmt` for the bare-metal example. Tests are omitted from cross builds.

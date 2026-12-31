@@ -41,9 +41,6 @@
       "dependencies": [
         "catch2"
       ]
-    },
-    "slint": {
-      "description": "Slint example, fetched by CMake"
     }
   }
 }

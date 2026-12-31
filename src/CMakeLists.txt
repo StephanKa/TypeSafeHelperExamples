@@ -84,34 +84,3 @@ target_link_libraries(
 if(ENABLE_TESTING)
     add_test(NAME example.type_safe_helpers COMMAND type_safe_helpers_example)
 endif()
-
-# Optional examples as "<subdirectory>:<option>" pairs
-# cmake-format: off
-foreach(_example IN ITEMS
-    "slint:CPP_STARTER_USE_SLINT"
-)
-# cmake-format: on
-    string(
-        REPLACE ":"
-                ";"
-                _example_pair
-                "${_example}")
-    list(
-        GET
-        _example_pair
-        0
-        _example_dir)
-    list(
-        GET
-        _example_pair
-        1
-        _example_option)
-    if(${_example_option})
-        message(STATUS "Using example: ${_example_dir}")
-        add_subdirectory(${_example_dir})
-    endif()
-endforeach()
-unset(_example)
-unset(_example_pair)
-unset(_example_dir)
-unset(_example_option)

@@ -18,13 +18,8 @@ class CppExampleProjectConan(ConanFile):
     settings = "os", "compiler", "build_type", "arch"
     generators = []
 
-    options = {
-        "use_slint": [True, False], # fetched via FetchContent in CMake
-    }
-
     # Defaults mirror ExampleOptions.cmake; Conan -o flags enable examples.
     default_options = {
-        "use_slint": False,
         # library-level options
         "fmt/*:header_only": True,
         "spdlog/*:header_only": True,
@@ -81,10 +76,6 @@ class CppExampleProjectConan(ConanFile):
         tc = CMakeToolchain(self)
         tc.user_presets_path = "ConanPresets.json"
         tc.cache_variables["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
-
-        # Forward feature options to CMake cache variables for desktop builds
-        if self.settings.arch != "armv7":
-            tc.cache_variables["CPP_STARTER_USE_SLINT"] = bool(self.options.use_slint)
 
         tc.generate()
 

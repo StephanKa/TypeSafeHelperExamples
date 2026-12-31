@@ -31,33 +31,6 @@ else()
         desktop)
 endif()
 
-foreach(
-    _feature_pair
-    IN
-    ITEMS "slint:CPP_STARTER_USE_SLINT")
-    string(
-        REPLACE ":"
-                ";"
-                _feature_pair_list
-                "${_feature_pair}")
-    list(
-        GET
-        _feature_pair_list
-        0
-        _vcpkg_feature)
-    list(
-        GET
-        _feature_pair_list
-        1
-        _cmake_option)
-    if(${_cmake_option})
-        list(
-            APPEND
-            _vcpkg_manifest_features
-            "${_vcpkg_feature}")
-    endif()
-endforeach()
-
 if(NOT
    CPP_STARTER_USE_EMBEDDED_TOOLCHAIN)
     foreach(

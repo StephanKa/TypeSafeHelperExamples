@@ -24,8 +24,9 @@ This document records requirements derived from the implemented host and optiona
 | `FEAT-CONFIG` | Validated configuration | Mandatory | [STK-006](#stk-006) | Require configuration fields before construction and reject invalid baud values. |
 | `FEAT-PACKAGING` | Package consumers | Mandatory | [STK-007](#stk-007) | Make host libraries available through CMake package consumers. |
 | `FEAT-EMBEDDED` | ARM embedded example | Optional | [STK-008](#stk-008) | Build the Cortex-M4 example only when the embedded toolchain option is selected. |
-| `FEAT-SLINT` | Slint UI example | Optional | [STK-009](#stk-009) | Build the Slint example only when the Slint option is selected. |
+| `FEAT-SLINT` | Deprecated Slint UI example | Optional | [STK-009](#stk-009) | Retained only as deprecated traceability history; no Slint implementation remains. |
 | `FEAT-TYPESAFE` | Embedded type-safety helpers | Mandatory | [STK-010](#stk-010) | Provide wrap-safe deadlines, typed flags, strong values, checked state machines, and hardware mock concepts. |
+| `FEAT-SLINT-REMOVAL` | Slint removal | Mandatory | [STK-011](#stk-011) | Keep Slint source, options, package mappings, presets, and CI jobs absent. |
 
 ## Stakeholder Requirements
 
@@ -125,8 +126,8 @@ This document records requirements derived from the implemented host and optiona
 - Parent: None
 - Feature/Option: `FEAT-SLINT` (Optional)
 - Verification: Inspection of example option wiring and configure/build results for the Slint preset.
-- Status: Proposed
-- Rationale: Slint is an optional UI dependency and must not change the mandatory baseline.
+- Status: Deprecated
+- Rationale: The Slint UI example has been removed from the repository and is not part of the supported feature set.
 
 <a id="stk-010"></a>
 ### STK-010 - Provide reusable embedded type-safety helpers
@@ -138,6 +139,17 @@ This document records requirements derived from the implemented host and optiona
 - Verification: Compile-time static assertions and runtime Catch2/package-consumer tests.
 - Status: Approved
 - Rationale: Embedded type-safety helpers should make invalid API combinations fail before hardware integration.
+
+<a id="stk-011"></a>
+### STK-011 - Remove the Slint example surface
+
+- Statement: If Slint integration is present, then the repository shall remove Slint source, build options, dependency mappings, presets, and CI jobs.
+- Pattern: Unwanted behaviour
+- Parent: None
+- Feature/Option: `FEAT-SLINT-REMOVAL` (Mandatory)
+- Verification: Repository-wide inspection and pre-commit validation.
+- Status: Approved
+- Rationale: The explicit repository decision removes Slint rather than retaining it as an optional example.
 
 ## System Requirements
 
@@ -294,8 +306,20 @@ This document records requirements derived from the implemented host and optiona
 - Feature/Option: `FEAT-SLINT` (Optional)
 - Allocated to: Slint example
 - Verification: Inspect CMake option propagation and configure a preset with the option enabled.
-- Status: Proposed
-- Rationale: Slint is guarded independently from the host library baseline.
+- Status: Deprecated
+- Rationale: The Slint option and source integration have been removed.
+
+<a id="sys-015"></a>
+### SYS-015 - Keep Slint absent from the repository
+
+- Statement: If repository configuration or source is inspected, then no active Slint source, build option, dependency mapping, preset, or CI target shall remain.
+- Pattern: Unwanted behaviour
+- Parent: [STK-011](#stk-011)
+- Feature/Option: `FEAT-SLINT-REMOVAL` (Mandatory)
+- Allocated to: Repository CMake, dependency, CI, source, and documentation surfaces
+- Verification: Repository-wide reference inspection and pre-commit validation.
+- Status: Approved
+- Rationale: Active Slint wiring must not remain after the example is removed.
 
 <a id="sys-014"></a>
 ### SYS-014 - Provide coherent type-safety helper modules
@@ -464,8 +488,20 @@ This document records requirements derived from the implemented host and optiona
 - Feature/Option: `FEAT-SLINT` (Optional)
 - Allocated to: Slint example
 - Verification: Option wiring inspection and enabled Slint configure/build.
-- Status: Proposed
-- Rationale: Slint remains isolated behind an explicit CMake option.
+- Status: Deprecated
+- Rationale: The Slint subsystem and example target have been removed.
+
+<a id="sub-slint-removal-001"></a>
+### SUB-SLINT-REMOVAL-001 - Remove all active Slint integration
+
+- Statement: If active Slint integration is found, then the repository build, dependency, source, CI, documentation, and requirements surfaces shall remove it and retain only deprecated traceability history.
+- Pattern: Unwanted behaviour
+- Parent: [SYS-015](#sys-015)
+- Feature/Option: `FEAT-SLINT-REMOVAL` (Mandatory)
+- Allocated to: Repository integration surfaces
+- Verification: Inspect active references and run the pre-commit suite.
+- Status: Approved
+- Rationale: Completing the removal requires coherent cleanup across every repository surface.
 
 <a id="sub-typesafe-001"></a>
 ### SUB-TYPESAFE-001 - Implement mandatory type-safety helper modules
@@ -499,6 +535,7 @@ This document records requirements derived from the implemented host and optiona
 | [SYS-012](#sys-012) | [SUB-EMBEDDED-001](#sub-embedded-001) |
 | [SYS-013](#sys-013) | [SUB-SLINT-001](#sub-slint-001) |
 | [SYS-014](#sys-014) | [SUB-TYPESAFE-001](#sub-typesafe-001) |
+| [SYS-015](#sys-015) | [SUB-SLINT-REMOVAL-001](#sub-slint-removal-001) |
 
 ### Parent-Child Traceability
 
@@ -514,6 +551,7 @@ This document records requirements derived from the implemented host and optiona
 | [STK-008](#stk-008) | [SYS-012](#sys-012) | Allocates the optional embedded selection path. |
 | [STK-009](#stk-009) | [SYS-013](#sys-013) | Allocates the optional Slint selection path. |
 | [STK-010](#stk-010) | [SYS-014](#sys-014) | Covers the reusable embedded type-safety helper feature. |
+| [STK-011](#stk-011) | [SYS-015](#sys-015) | Covers complete removal of the Slint example surface. |
 | [SYS-001](#sys-001) | [SUB-CORE-001](#sub-core-001) | Factorial behavior is implemented in the core subsystem. |
 | [SYS-002](#sys-002) | [SUB-CORE-002](#sub-core-002) | Version behavior is implemented in the core subsystem. |
 | [SYS-003](#sys-003) | [SUB-UNITS-001](#sub-units-001) | Quantity constraints are allocated to the units implementation. |
@@ -528,6 +566,7 @@ This document records requirements derived from the implemented host and optiona
 | [SYS-012](#sys-012) | [SUB-EMBEDDED-001](#sub-embedded-001) | Cross-build selection is allocated to the embedded subsystem. |
 | [SYS-013](#sys-013) | [SUB-SLINT-001](#sub-slint-001) | Optional UI selection is allocated to the Slint subsystem. |
 | [SYS-014](#sys-014) | [SUB-TYPESAFE-001](#sub-typesafe-001) | Helper modules are allocated to the type-safety subsystem. |
+| [SYS-015](#sys-015) | [SUB-SLINT-REMOVAL-001](#sub-slint-removal-001) | Repository-wide Slint cleanup is allocated to the removal subsystem. |
 
 ### System Verification Traceability
 
@@ -547,6 +586,7 @@ This document records requirements derived from the implemented host and optiona
 | [SYS-012](#sys-012) | [SUB-EMBEDDED-001](#sub-embedded-001) | No related tests; verify by inspection and the ARM cross-build preset. |
 | [SYS-013](#sys-013) | [SUB-SLINT-001](#sub-slint-001) | No related tests; verify by inspection and an enabled Slint configure/build. |
 | [SYS-014](#sys-014) | [SUB-TYPESAFE-001](#sub-typesafe-001) | [type_safe_helpers_tests.cpp](../test/catch2/type_safe_helpers_tests.cpp), [type_safe_helpers.cpp](../test/package_consumer/type_safe_helpers.cpp), [type_safe_helpers main example](../examples/type_safe_helpers/main.cpp) |
+| [SYS-015](#sys-015) | [SUB-SLINT-REMOVAL-001](#sub-slint-removal-001) | No related tests; verify by repository-wide inspection and the pre-commit suite. |
 
 ## Open Questions
 
@@ -555,4 +595,3 @@ This document records requirements derived from the implemented host and optiona
 | `TBD-001` | Who owns approval and final scope for these implementation-derived requirements? | [STK-001](#stk-001) through [STK-009](#stk-009) | TBD | Open |
 | `TBD-002` | Is the `FEAT-UNITS` feature mandatory in all supported host builds, or should individual conversion headers remain independently selectable? | [SYS-003](#sys-003), [SYS-004](#sys-004) | TBD | Open |
 | `TBD-003` | Are there additional embedded platforms or acceptance limits beyond Cortex-M4 for `FEAT-EMBEDDED`? | [SYS-012](#sys-012) | TBD | Open |
-| `TBD-004` | Is Slint expected to support a release-ready UI example or remain a demonstration-only optional example? | [SYS-013](#sys-013) | TBD | Open |

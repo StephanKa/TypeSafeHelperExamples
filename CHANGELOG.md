@@ -138,7 +138,7 @@ Dated sections before the first release summarize notable Git history.
 
 ### Added
 
-- Added Slint, Dear ImGui, and Qt example applications.
+- Added Dear ImGui and Qt example applications.
 
 ### Changed
 

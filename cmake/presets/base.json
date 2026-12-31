@@ -9,9 +9,6 @@
       "installDir": "${sourceDir}/out/install/${presetName}",
       "environment": {
         "CONFIGURE_QT": "0"
-      },
-      "cacheVariables": {
-        "CPP_STARTER_USE_SLINT": "ON"
       }
     },
     {
@@ -20,8 +17,7 @@
       "hidden": true,
       "inherits": "conf-common",
       "cacheVariables": {
-        "CPP_STARTER_USE_EMBEDDED_TOOLCHAIN": "OFF",
-        "CPP_STARTER_USE_SLINT": "OFF"
+        "CPP_STARTER_USE_EMBEDDED_TOOLCHAIN": "OFF"
       }
     },
     {

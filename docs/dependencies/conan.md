@@ -76,7 +76,7 @@ GitLab jobs disable Conan's skipped-binary optimization so that dependencies in 
 
 Publication happens in the required job script **before the application's build and tests**, not in `after_script`. Consequently, upload errors fail the job, while published dependencies remain reusable even if the later application build fails. Read-only jobs execute the same publication step as an explicit no-op. No forced overwrites or Conan 1 `--all` flags are used.
 
-Core/compiler jobs, Slint, static analysis, and ARM debug/release all use this lifecycle. ARM remains build-only. apt packages, Python packages, Rust inputs, FetchContent sources, and directly downloaded toolchains are not Conan registry artifacts.
+Core/compiler jobs, static analysis, and ARM debug/release all use this lifecycle. ARM remains build-only. apt packages, Python packages, Rust inputs, FetchContent sources, and directly downloaded toolchains are not Conan registry artifacts.
 
 ### Validation and Operations
 

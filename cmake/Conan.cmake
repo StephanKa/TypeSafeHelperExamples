@@ -23,44 +23,6 @@ if(NOT
     set(CONAN_INSTALL_ARGS "--build=missing")
 endif()
 
-foreach(
-    _pair
-    IN
-    ITEMS "use_slint:CPP_STARTER_USE_SLINT")
-    string(
-        REPLACE ":"
-                ";"
-                _pair_list
-                "${_pair}")
-    list(
-        GET
-        _pair_list
-        0
-        _conan_opt)
-    list(
-        GET
-        _pair_list
-        1
-        _cmake_var)
-    if(${_cmake_var})
-        list(
-            APPEND
-            CONAN_INSTALL_ARGS
-            "-o"
-            "&:${_conan_opt}=True")
-    else()
-        list(
-            APPEND
-            CONAN_INSTALL_ARGS
-            "-o"
-            "&:${_conan_opt}=False")
-    endif()
-endforeach()
-unset(_pair)
-unset(_pair_list)
-unset(_conan_opt)
-unset(_cmake_var)
-
 if(DEFINED
    ENV{GITHUB_ACTIONS}
    AND UNIX

@@ -38,12 +38,6 @@ Available vcpkg presets:
 | `unixlike-clang-22-debug-vcpkg`, `unixlike-clang-22-release-vcpkg` | `x64-linux` | yes | yes |
 | `gcc-arm-debug-vcpkg`, `gcc-arm-release-vcpkg` | `arm-none-eabi-cortex-m4`, host `x64-linux` | yes | no |
 
-The Windows presets turn off Slint. The Linux GCC and Clang presets inherit the shared host selection. Enable Slint explicitly with:
-
-```powershell
-cmake --preset windows-2022-msvc-debug-vcpkg -DCPP_STARTER_USE_SLINT=ON
-```
-
 vcpkg installs dependencies under `out/vcpkg_installed/<preset>/`. Its archive cache is independent of Conan's `~/.conan2` cache.
 
 ## ARM

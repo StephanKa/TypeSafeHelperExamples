@@ -51,16 +51,13 @@ Example selection uses the same `CPP_STARTER_USE_*` cache variables with both ma
 
 ```powershell
 python scripts/customize-project.py --list
-python scripts/customize-project.py --examples slint --test-framework catch2
-python scripts/customize-project.py --examples slint --test-framework catch2 --build-options coverage asan --embedded
-python scripts/customize-project.py --examples slint --test-framework catch2 --mode prune --dry-run
 python scripts/customize-project.py --mode prune --delete-requirements --dry-run
 ```
 
 | Flag | Meaning |
 |---|---|
 | `--list` | Print the valid example keys and exit |
-| `--examples KEY ...` | Examples to keep; the available key is `slint` |
+| `--examples KEY ...` | Host examples to keep |
 | `--test-framework` | `catch2` |
 | `--mode configure` | Default. Overwrites `CMakeUserPresets.json` with `custom-selection` (Conan) and `custom-selection-vcpkg` presets and prints equivalent commands |
 
@@ -197,12 +194,12 @@ python -m unittest discover -s scripts -p "test_*.py"
 
 Use the target GitLab instance's CI lint to validate the merged/expanded `.gitlab-ci.yml`, including inherited caches, matrix entries, and protected/read-only contexts. Local YAML parsing does not replace GitLab CI lint.
 
-After compatibility verification, run these steps in a disposable project's Linux GitLab job with the normal CI variables, Conan 2.31.2 on `PATH`, and `$EXAMPLES_OFF` from `.gitlab-ci.yml`:
+After compatibility verification, run these steps in a disposable project's Linux GitLab job with the normal CI variables and Conan 2.31.2 on `PATH`:
 
 ```sh
 python3 scripts/gitlab_conan_registry.py validate
 python3 scripts/gitlab_conan_registry.py setup
-cmake --preset unixlike-gcc-14-debug -DCXX_STANDARD=20 $EXAMPLES_OFF
+cmake --preset unixlike-gcc-14-debug -DCXX_STANDARD=20
 python3 scripts/gitlab_conan_registry.py publish
 cmake --build --preset build-unixlike-gcc-14-debug
 ctest --preset test-unixlike-gcc-14-debug

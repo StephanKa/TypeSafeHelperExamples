@@ -527,8 +527,6 @@ or ARM preset selection:
 
 ```powershell
 python scripts/customize-project.py --list
-python scripts/customize-project.py --examples slint --test-framework catch2
-python scripts/customize-project.py --examples slint --test-framework catch2 --mode prune --dry-run
 ```
 
 Configure mode writes `custom-selection` and `custom-selection-vcpkg` presets.
@@ -537,8 +535,7 @@ wiring after confirmation. Use `--dry-run` to inspect prune changes first.
 
 ## Optional Examples
 
-Host builds can enable the Slint example with
-`CPP_STARTER_USE_SLINT`. The physical-units, execution-context, resource-budget,
+The physical-units, execution-context, resource-budget,
 persistent-storage, validated-configuration, and pin-allocation examples are
 always included in host source builds. The type-safe time, typed flags,
 strong values, state-machine, and hardware-concept examples are also included
