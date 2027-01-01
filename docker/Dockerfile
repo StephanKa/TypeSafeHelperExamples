@@ -17,6 +17,7 @@ RUN apt-get update && apt-get -y dist-upgrade && apt-get -y install --fix-missin
   bzip2 \
   cppcheck \
   ccache \
+  curl \
   doxygen \
   graphviz \
   git \
@@ -38,8 +39,10 @@ RUN apt-get update && apt-get -y dist-upgrade && apt-get -y install --fix-missin
   software-properties-common \
   sudo \
   tar \
+  unzip \
   valgrind \
-  wget
+  wget \
+  zip
 
 RUN wget https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}/cmake-${CMAKE_VERSION}-linux-x86_64.sh  \
     && chmod +x cmake-${CMAKE_VERSION}-linux-x86_64.sh  \

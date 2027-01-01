@@ -138,6 +138,7 @@ jobs:
       - name: Bootstrap pinned vcpkg
         shell: pwsh
         run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
           $baseline = python -c "import json; print(json.load(open('vcpkg.json', encoding='utf-8'))['builtin-baseline'])"
           git clone --filter=blob:none --no-checkout https://github.com/microsoft/vcpkg.git $env:VCPKG_ROOT
           git -C $env:VCPKG_ROOT fetch --depth 1 origin $baseline

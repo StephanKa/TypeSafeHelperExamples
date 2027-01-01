@@ -28,6 +28,11 @@ traceability. Keep each record specific, approved, and reviewed.
 - Status: Approved
 - Category: maintenance
 
+### ENG-CI-002 - Restore vcpkg CI builds on Docker, Windows, and ARM
+
+- Status: Approved
+- Category: maintenance
+
 ### ENG-DEPS-001 - Update the vcpkg baseline
 
 - Status: Approved
