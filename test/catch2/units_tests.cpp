@@ -8,12 +8,14 @@
 #include <type_traits>
 #include <utility>
 
+namespace {
 namespace registry_test {
-struct ToValue
-{
-};
-using Distance = myproject::units::Quantity<struct DistanceTag>;
+    struct ToValue
+    {
+    };
+    using Distance = myproject::units::Quantity<struct DistanceTag>;
 }// namespace registry_test
+}// namespace
 
 template<> struct myproject::units::conversion::QuantityConversion<registry_test::Distance, registry_test::ToValue>
 {
@@ -94,7 +96,7 @@ struct NonEmptyTag
 
 using Tick = Quantity<struct TickTag, std::uint16_t>;
 using Temperature = Quantity<struct TemperatureTag, std::int32_t>;
-using Volt = Quantity<struct VoltTag, double>;
+using Volt = Quantity<struct UnrelatedVoltTag, double>;
 using ScaledVolt = Quantity<struct ScaledVoltTag, double>;
 
 template<typename Forward, typename Reverse>
@@ -104,8 +106,8 @@ constexpr auto FORWARD = [](AdcCount) -> std::expected<Millivolt, ConversionErro
 constexpr auto REVERSE = [](Millivolt) -> std::expected<AdcCount, ConversionError> { return AdcCount{ 0 }; };
 constexpr auto ADC_CONVERTER = makeConverter(AdcCount{ 4095 }, Millivolt{ 3300 });
 constexpr auto SENSOR_CONVERTER = myproject::units::sensor::makeConverter(Millivolt{ 1650 }, 2, 1);
-constexpr myproject::units::adc::Config ADC_CONFIG{ AdcCount{ 4095 }, Millivolt{ 3300 } };
-constexpr myproject::units::sensor::Config SENSOR_CONFIG{ Millivolt{ 1650 }, 2, 1 };
+constexpr myproject::units::adc::Config ADC_CONFIG{ .maximum = AdcCount{ 4095 }, .reference = Millivolt{ 3300 } };
+constexpr myproject::units::sensor::Config SENSOR_CONFIG{ .offset = Millivolt{ 1650 }, .numerator = 2, .denominator = 1 };
 constexpr myproject::units::timer::Config TIMER_CONFIG{ 2'000'000 };
 constexpr myproject::units::pwm::Config PWM_CONFIG{ PwmCount{ 1023 } };
 template<typename Value> void requireError(const std::expected<Value, ConversionError> &result, ConversionError error)
@@ -197,12 +199,15 @@ static_assert(!CanUseConversionAdapter<TimerForward, TimerTick, std::uint32_t>);
 static_assert(!CanUseConversionAdapter<TimerReverse, TimerTick, std::uint32_t, std::uint32_t>);
 static_assert(TimerForward::convert(TimerTick{ 42 }, 1'000'000U, 2U) == Microsecond{ 21 });
 static_assert(TimerReverse::convert(Microsecond{ 21 }, 1'000'000U, 2U) == TimerTick{ 42 });
+// NOLINTNEXTLINE(cppcoreguidelines-rvalue-reference-param-not-moved): Tests rvalue forwarding.
 constexpr auto RVALUE_TIMER_FACTORY = [](std::uint32_t &&frequency) { return myproject::units::timer::makeConverter(frequency); };
 using RvalueTimerForward = myproject::units::conversion::ForwardConversion<RVALUE_TIMER_FACTORY>;
 static_assert(CanUseConversionAdapter<RvalueTimerForward, TimerTick, std::uint32_t>);
 static_assert(!CanUseConversionAdapter<RvalueTimerForward, TimerTick, std::uint32_t &>);
 static_assert(RvalueTimerForward::convert(TimerTick{ 42 }, 2'000'000U) == Microsecond{ 21 });
-constexpr auto DIRECT_DURATION = [](Millisecond value, std::uint32_t &&factor) noexcept -> std::expected<Microsecond, ConversionError> {
+constexpr auto DIRECT_DURATION =
+  [](Millisecond value,
+    std::uint32_t &&factor) noexcept -> std::expected<Microsecond, ConversionError> {// NOLINT(cppcoreguidelines-rvalue-reference-param-not-moved): Tests rvalue forwarding.
     return Microsecond{ value.value() * factor };
 };
 using DirectDuration = myproject::units::conversion::DirectConversion<DIRECT_DURATION>;
@@ -302,28 +307,31 @@ TEST_CASE("Quantities select converters and preserve errors", "[units]")
 TEST_CASE("Registered quantity conversions preserve errors and configuration", "[units]")
 {
     requireError(Millivolt{ 3301 }.conv(myproject::units::ToAdc{}, ADC_CONFIG), ConversionError::outOfRange);
-    requireError(Millivolt{ 0 }.conv(myproject::units::ToAdc{}, myproject::units::adc::Config{ AdcCount{ 0 }, Millivolt{ 3300 } }), ConversionError::invalidAdcMaximum);
+    requireError(Millivolt{ 0 }.conv(myproject::units::ToAdc{}, myproject::units::adc::Config{ .maximum = AdcCount{ 0 }, .reference = Millivolt{ 3300 } }),
+      ConversionError::invalidAdcMaximum);
     requireError(TimerTick{ 1 }.conv(myproject::units::ToMicroseconds{}, myproject::units::timer::Config{ 0 }), ConversionError::invalidTimerFrequency);
     requireError(PwmCount{ 0 }.conv(myproject::units::ToDutyCycle{}, myproject::units::pwm::Config{ PwmCount{ 0 } }), ConversionError::invalidPwmMaximum);
-    requireError(Millivolt{ 1650 }.conv(myproject::units::ToMilliamps{}, myproject::units::sensor::Config{ Millivolt{ 1650 }, 0, 1 }), ConversionError::invalidSensorGain);
+    requireError(Millivolt{ 1650 }.conv(myproject::units::ToMilliamps{}, myproject::units::sensor::Config{ .offset = Millivolt{ 1650 }, .numerator = 0, .denominator = 1 }),
+      ConversionError::invalidSensorGain);
     requireError(Millisecond{ 4294968 }.conv(myproject::units::ToMicroseconds{}), ConversionError::outOfRange);
     requireError(Celsius{ std::numeric_limits<double>::infinity() }.conv(myproject::units::ToFahrenheit{}), ConversionError::nonFinite);
-    REQUIRE(Millivolt{ 1650 }.conv(myproject::units::ToAdc{}, myproject::units::adc::Config{ AdcCount{ 1023 }, Millivolt{ 3300 } }) == AdcCount{ 511 });
+    REQUIRE(Millivolt{ 1650 }.conv(myproject::units::ToAdc{}, myproject::units::adc::Config{ .maximum = AdcCount{ 1023 }, .reference = Millivolt{ 3300 } }) == AdcCount{ 511 });
     constexpr Millivolt READING{ 1650 };
     REQUIRE(READING.conv(myproject::units::ToMilliamps{}, SENSOR_CONFIG) == Milliampere{ 0 });
-    REQUIRE(READING.conv(myproject::units::ToMilliamps{}, myproject::units::sensor::Config{ Millivolt{ 1600 }, 1, 1 }) == Milliampere{ 50 });
+    REQUIRE(READING.conv(myproject::units::ToMilliamps{}, myproject::units::sensor::Config{ .offset = Millivolt{ 1600 }, .numerator = 1, .denominator = 1 }) == Milliampere{ 50 });
     requireError(Fahrenheit{ std::numeric_limits<double>::infinity() }.conv(myproject::units::ToCelsius{}), ConversionError::nonFinite);
 }
 
+// NOLINTNEXTLINE(readability-function-cognitive-complexity): Catch2 assertions expand into control flow.
 TEST_CASE("Converters support floating point quantities and domain errors", "[units]")
 {
-    enum class VoltageError { negative };
+    enum class VoltageError : std::uint8_t { Negative };
     const auto forward = [](Volt value) -> std::expected<ScaledVolt, VoltageError> {
-        if (value.value() < 0.0) { return std::unexpected{ VoltageError::negative }; }
+        if (value.value() < 0.0) { return std::unexpected{ VoltageError::Negative }; }
         return ScaledVolt{ value.value() * 2.0 };
     };
     const auto reverse = [](ScaledVolt value) -> std::expected<Volt, VoltageError> {
-        if (value.value() < 0.0) { return std::unexpected{ VoltageError::negative }; }
+        if (value.value() < 0.0) { return std::unexpected{ VoltageError::Negative }; }
         return Volt{ value.value() / 2.0 };
     };
     const Converter<Volt, ScaledVolt, decltype(forward), decltype(reverse), VoltageError> converter{ forward, reverse };
@@ -334,13 +342,13 @@ TEST_CASE("Converters support floating point quantities and domain errors", "[un
     REQUIRE(ScaledVolt{ 2.5 }.convertReverse(converter) == Volt{ 1.25 });
     const auto invalid = converter.to(Volt{ -1.0 });
     REQUIRE_FALSE(invalid);
-    REQUIRE(invalid.error() == VoltageError::negative);
+    REQUIRE(invalid.error() == VoltageError::Negative);
     const auto invalidQuantity = Volt{ -1.0 }.convertForward(converter);
     REQUIRE_FALSE(invalidQuantity);
-    REQUIRE(invalidQuantity.error() == VoltageError::negative);
+    REQUIRE(invalidQuantity.error() == VoltageError::Negative);
     const auto invalidReverse = converter.from(ScaledVolt{ -1.0 });
     REQUIRE_FALSE(invalidReverse);
-    REQUIRE(invalidReverse.error() == VoltageError::negative);
+    REQUIRE(invalidReverse.error() == VoltageError::Negative);
 }
 
 TEST_CASE("ADC and voltage conversions use the configured scale", "[units]")

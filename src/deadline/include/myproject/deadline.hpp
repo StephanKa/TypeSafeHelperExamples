@@ -47,7 +47,7 @@ template<typename Clock, TickRep Rep = std::uint32_t> class Tick
     [[nodiscard]] constexpr bool reached(Tick deadline) const noexcept
     {
         const Rep elapsed = m_value - deadline.m_value;
-        constexpr Rep HALF_RANGE = std::numeric_limits<Rep>::max() / Rep{ 2 } + Rep{ 1 };
+        constexpr Rep HALF_RANGE = (std::numeric_limits<Rep>::max() / Rep{ 2 }) + Rep{ 1 };
         return elapsed < HALF_RANGE;
     }
 

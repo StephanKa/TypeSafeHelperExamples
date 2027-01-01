@@ -8,12 +8,15 @@ using myproject::execution_context::ThreadContext;
 
 struct Queue
 {
-    void push(ThreadContext, int) {}
-    bool tryPush(IsrContext, int) { return true; }
+    void push([[maybe_unused]] ThreadContext context, [[maybe_unused]] int value) {}
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static): Tests a member function pointer.
+    bool tryPush([[maybe_unused]] IsrContext context, [[maybe_unused]] int value) { return true; }
 };
 
 static_assert(!std::is_default_constructible_v<IsrContext>);
 static_assert(!std::is_default_constructible_v<ThreadContext>);
+static_assert(!std::is_aggregate_v<IsrContext>);
+static_assert(!std::is_aggregate_v<ThreadContext>);
 static_assert(!std::is_convertible_v<IsrContext, ThreadContext>);
 static_assert(!std::is_convertible_v<ThreadContext, IsrContext>);
 static_assert(std::is_invocable_v<decltype(&Queue::push), Queue &, ThreadContext, int>);
@@ -21,11 +24,11 @@ static_assert(!std::is_invocable_v<decltype(&Queue::push), Queue &, IsrContext, 
 static_assert(std::is_invocable_v<decltype(&Queue::tryPush), Queue &, IsrContext, int>);
 static_assert(!std::is_invocable_v<decltype(&Queue::tryPush), Queue &, ThreadContext, int>);
 
-int isrCalls = 0;
-int threadCalls = 0;
+int isrCalls = 0;// NOLINT(cppcoreguidelines-avoid-non-const-global-variables): Shared with the ISR callback.
+int threadCalls = 0;// NOLINT(cppcoreguidelines-avoid-non-const-global-variables): Shared with the thread callback.
 
-void onInterrupt(IsrContext) { ++isrCalls; }
-void onThread(ThreadContext) { ++threadCalls; }
+void onInterrupt([[maybe_unused]] IsrContext context) { ++isrCalls; }
+void onThread([[maybe_unused]] ThreadContext context) { ++threadCalls; }
 }// namespace
 
 TEST_CASE("Execution context entry wrappers invoke their handlers", "[execution_context]")

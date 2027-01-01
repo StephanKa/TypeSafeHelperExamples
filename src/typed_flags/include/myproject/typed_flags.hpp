@@ -14,6 +14,7 @@ template<FlagEnum Enum, std::unsigned_integral Storage = std::uint32_t> class Fl
   public:
     constexpr Flags() noexcept = default;
 
+    // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor,misc-explicit-constructor): Allows combining flags with enum values.
     constexpr Flags(Enum flag) noexcept : m_bits{ static_cast<Storage>(flag) } {}
 
     [[nodiscard]] constexpr Storage bits() const noexcept { return m_bits; }

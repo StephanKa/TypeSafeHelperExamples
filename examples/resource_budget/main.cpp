@@ -1,5 +1,7 @@
 #include <myproject/resource_budget.hpp>
 
+#include <cstddef>
+
 namespace {
 using myproject::resource_budget::Blocks;
 using myproject::resource_budget::Bytes;
@@ -18,11 +20,11 @@ struct Comms
 };
 
 using App = System<Sensor, Comms>;
-static_assert(App::STACK <= Bytes{ 8 * 1024 }, "RAM budget exceeded");
+static_assert(App::STACK <= Bytes{ std::size_t{ 8 } * 1024 }, "RAM budget exceeded");
 static_assert(App::BLOCKS <= Blocks{ 16 }, "pool too small");
 
-TaskStorage<Sensor> sensorMemory;
-TaskStorage<Comms> commsMemory;
+TaskStorage<Sensor> sensorMemory;// NOLINT(cppcoreguidelines-avoid-non-const-global-variables): Represents writable task storage.
+TaskStorage<Comms> commsMemory;// NOLINT(cppcoreguidelines-avoid-non-const-global-variables): Represents writable task storage.
 }// namespace
 
 int main() { return sensorMemory.m_stack.size() == Sensor::STACK.value() && commsMemory.m_stack.size() == Comms::STACK.value() ? 0 : 1; }

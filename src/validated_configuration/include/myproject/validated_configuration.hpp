@@ -6,8 +6,11 @@ namespace myproject::validated_configuration {
 
 struct Config
 {
+    // Preserve the public member names.
+    // NOLINTBEGIN(readability-identifier-naming)
     std::uint32_t m_baud;
     int m_pin;
+    // NOLINTEND(readability-identifier-naming)
 };
 
 template<bool HasBaud = false, bool HasPin = false> class Builder
@@ -19,14 +22,14 @@ template<bool HasBaud = false, bool HasPin = false> class Builder
         requires(!HasBaud && !HasPin)
     = default;
 
-    [[nodiscard]] constexpr Builder<true, HasPin> baud(std::uint32_t value) const { return Builder<true, HasPin>{ Config{ value, m_config.m_pin } }; }
+    [[nodiscard]] constexpr Builder<true, HasPin> baud(std::uint32_t value) const { return Builder<true, HasPin>{ Config{ .m_baud = value, .m_pin = m_config.m_pin } }; }
 
-    [[nodiscard]] constexpr Builder<HasBaud, true> pin(int value) const { return Builder<HasBaud, true>{ Config{ m_config.m_baud, value } }; }
+    [[nodiscard]] constexpr Builder<HasBaud, true> pin(int value) const { return Builder<HasBaud, true>{ Config{ .m_baud = m_config.m_baud, .m_pin = value } }; }
 
     [[nodiscard]] consteval Config build() const
         requires(HasBaud && HasPin)
     {
-        if (m_config.m_baud == 0) { throw "baud must not be zero"; }
+        if (m_config.m_baud == 0) { throw "baud must not be zero"; }// NOLINT(bugprone-std-exception-baseclass): Rejects invalid constant evaluation.
         return m_config;
     }
 

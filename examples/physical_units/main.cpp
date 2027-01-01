@@ -13,7 +13,7 @@ int main()
     constexpr AdcCount ADC_MAXIMUM{ 4095 };
     constexpr Millivolt REFERENCE{ 3300 };
     constexpr AdcCount SAMPLE{ 2048 };
-    constexpr myproject::units::adc::Config CONFIG{ ADC_MAXIMUM, REFERENCE };
+    constexpr myproject::units::adc::Config CONFIG{ .maximum = ADC_MAXIMUM, .reference = REFERENCE };
 
     const auto voltage = SAMPLE.conv(ToMillivolts{}, CONFIG);
     if (!voltage) {

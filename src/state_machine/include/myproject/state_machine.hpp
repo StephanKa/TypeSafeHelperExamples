@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <optional>
@@ -9,9 +10,12 @@ namespace myproject::state_machine {
 
 template<typename State, typename Event> struct Transition
 {
+    // Preserve the public member names.
+    // NOLINTBEGIN(readability-identifier-naming)
     State m_from;
     Event m_event;
     State m_to;
+    // NOLINTEND(readability-identifier-naming)
 
     constexpr bool operator==(const Transition &) const = default;
 };
@@ -37,23 +41,20 @@ consteval bool reachable(State initial, const std::array<Transition<State, Event
     const auto initialIndex = static_cast<std::size_t>(initial);
     if (initialIndex >= StateCount) { return false; }
     std::array<bool, StateCount> seen{};
-    seen[initialIndex] = true;
+    seen.at(initialIndex) = true;
     bool changed = true;
     while (changed) {
         changed = false;
         for (const auto &row : table) {
             const auto from = static_cast<std::size_t>(row.m_from);
-            const auto to = static_cast<std::size_t>(row.m_to);
-            if (from < seen.size() && to < seen.size() && seen[from] && !seen[to]) {
-                seen[to] = true;
+            const auto destination = static_cast<std::size_t>(row.m_to);
+            if (from < seen.size() && destination < seen.size() && seen.at(from) && !seen.at(destination)) {
+                seen.at(destination) = true;
                 changed = true;
             }
         }
     }
-    for (bool stateSeen : seen) {
-        if (!stateSeen) { return false; }
-    }
-    return true;
+    return std::ranges::all_of(seen, [](bool stateSeen) { return stateSeen; });
 }
 
 template<typename State, typename Event, std::size_t RowCount>

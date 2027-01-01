@@ -39,7 +39,7 @@ template<typename Tag, QuantityRep Rep = std::uint32_t> class Quantity
 
     template<conversion::ConversionTag Destination, typename... Args>
         requires requires(const Quantity &value, Args &&...args) { conversion::QuantityConversion<Quantity, Destination>::convert(value, std::forward<Args>(args)...); }
-    [[nodiscard]] constexpr auto conv(Destination, Args &&...args) const
+    [[nodiscard]] constexpr auto conv([[maybe_unused]] Destination destination, Args &&...args) const
     { return conversion::QuantityConversion<Quantity, Destination>::convert(*this, std::forward<Args>(args)...); }
 
     template<typename C>
@@ -106,14 +106,14 @@ template<typename Tag, QuantityRep Rep = std::uint32_t> class Quantity
     template<std::integral Shift> friend constexpr Quantity operator<<(Quantity quantity, Shift shift) noexcept
         requires std::integral<Rep>
     {
-        quantity.m_value = static_cast<Rep>(quantity.m_value << shift);
+        quantity.m_value = static_cast<Rep>(quantity.m_value << static_cast<unsigned int>(shift));
         return quantity;
     }
 
     template<std::integral Shift> friend constexpr Quantity operator>>(Quantity quantity, Shift shift) noexcept
         requires std::integral<Rep>
     {
-        quantity.m_value = static_cast<Rep>(quantity.m_value >> shift);
+        quantity.m_value = static_cast<Rep>(quantity.m_value >> static_cast<unsigned int>(shift));
         return quantity;
     }
 
@@ -123,7 +123,19 @@ template<typename Tag, QuantityRep Rep = std::uint32_t> class Quantity
     Rep m_value;
 };
 
-enum class ConversionError { invalidAdcMaximum, invalidReferenceVoltage, outOfRange, invalidTimerFrequency, invalidPwmMaximum, invalidSensorGain, nonFinite, invalidScale };
+// Preserve the public error names and representation.
+// NOLINTBEGIN(readability-identifier-naming,performance-enum-size)
+enum class ConversionError {
+    invalidAdcMaximum,
+    invalidReferenceVoltage,
+    outOfRange,
+    invalidTimerFrequency,
+    invalidPwmMaximum,
+    invalidSensorGain,
+    nonFinite,
+    invalidScale,
+};
+// NOLINTEND(readability-identifier-naming,performance-enum-size)
 
 namespace detail {
 
@@ -140,9 +152,9 @@ namespace detail {
 namespace conversion {
 
     template<typename From, typename To, typename Forward, typename Reverse, typename Error = ConversionError>
-        requires requires(const Forward &forward, const Reverse &reverse, From from, To to) {
+        requires requires(const Forward &forward, const Reverse &reverse, From from, To destination) {
             { forward(from) } -> std::same_as<std::expected<To, Error>>;
-            { reverse(to) } -> std::same_as<std::expected<From, Error>>;
+            { reverse(destination) } -> std::same_as<std::expected<From, Error>>;
         }
     class Converter
     {
@@ -153,8 +165,8 @@ namespace conversion {
         [[nodiscard]] constexpr auto from(To value) const { return m_reverse(value); }
 
       private:
-        Forward m_forward;
-        Reverse m_reverse;
+        Forward m_forward;// NOLINT(cppcoreguidelines-avoid-const-or-ref-data-members): Preserve the specified functor type.
+        Reverse m_reverse;// NOLINT(cppcoreguidelines-avoid-const-or-ref-data-members): Preserve the specified functor type.
     };
 
     template<auto Factory> struct ForwardConversion

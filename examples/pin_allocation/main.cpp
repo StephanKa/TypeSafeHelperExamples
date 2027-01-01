@@ -10,11 +10,14 @@ using pin_allocation::Use;
 using pin_allocation::valid;
 using pin_allocation::STM32F205VG;
 
-constexpr std::array BOARD{ Use{ { 'A', 9 }, Signal::Usart1Tx }, Use{ { 'B', 6 }, Signal::I2c1Scl } };
-constexpr std::array ALTERNATIVE_BOARD{ Use{ { 'B', 6 }, Signal::Usart1Tx }, Use{ { 'B', 8 }, Signal::I2c1Scl } };
-constexpr std::array INVALID_FUNCTION{ Use{ { 'A', 9 }, Signal::I2c1Scl } };
-constexpr std::array UNKNOWN_PIN{ Use{ { 'A', 0 }, Signal::Usart1Tx } };
-constexpr std::array DOUBLE_BOOKED{ Use{ { 'B', 6 }, Signal::Usart1Tx }, Use{ { 'B', 6 }, Signal::I2c1Scl } };
+constexpr std::array BOARD{ Use{ .m_pin = { .m_port = 'A', .m_number = 9 }, .m_signal = Signal::Usart1Tx },
+    Use{ .m_pin = { .m_port = 'B', .m_number = 6 }, .m_signal = Signal::I2c1Scl } };
+constexpr std::array ALTERNATIVE_BOARD{ Use{ .m_pin = { .m_port = 'B', .m_number = 6 }, .m_signal = Signal::Usart1Tx },
+    Use{ .m_pin = { .m_port = 'B', .m_number = 8 }, .m_signal = Signal::I2c1Scl } };
+constexpr std::array INVALID_FUNCTION{ Use{ .m_pin = { .m_port = 'A', .m_number = 9 }, .m_signal = Signal::I2c1Scl } };
+constexpr std::array UNKNOWN_PIN{ Use{ .m_pin = { .m_port = 'A', .m_number = 0 }, .m_signal = Signal::Usart1Tx } };
+constexpr std::array DOUBLE_BOOKED{ Use{ .m_pin = { .m_port = 'B', .m_number = 6 }, .m_signal = Signal::Usart1Tx },
+    Use{ .m_pin = { .m_port = 'B', .m_number = 6 }, .m_signal = Signal::I2c1Scl } };
 
 static_assert(valid(STM32F205VG, BOARD), "invalid board description");
 static_assert(valid(STM32F205VG, ALTERNATIVE_BOARD));

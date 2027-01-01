@@ -39,7 +39,7 @@ template<TaskRequirements... Tasks> struct System
 
 template<TaskRequirements Task> struct TaskStorage
 {
-    alignas(8) std::array<std::byte, Task::STACK.value()> m_stack{};
+    alignas(8) std::array<std::byte, Task::STACK.value()> m_stack{};// NOLINT(readability-identifier-naming): Preserve the public member name.
 };
 
 }// namespace myproject::resource_budget

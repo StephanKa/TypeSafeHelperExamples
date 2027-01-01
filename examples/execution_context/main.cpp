@@ -8,15 +8,15 @@ struct Queue
 {
     int lastValue = 0;
 
-    void push(ThreadContext, int value) { lastValue = value; }
-    bool tryPush(IsrContext, int value)
+    void push([[maybe_unused]] ThreadContext context, int value) { lastValue = value; }
+    bool tryPush([[maybe_unused]] IsrContext context, int value)
     {
         lastValue = value;
         return true;
     }
 };
 
-Queue queue;
+Queue queue;// NOLINT(cppcoreguidelines-avoid-non-const-global-variables): Shared by the entry-point callbacks.
 
 void onUart(IsrContext context) { static_cast<void>(queue.tryPush(context, 1)); }
 void worker(ThreadContext context) { queue.push(context, 2); }

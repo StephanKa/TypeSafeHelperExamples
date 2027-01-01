@@ -19,14 +19,14 @@ concept InputPin = requires(const Pin &pin) {
 };
 
 template<typename Bus>
-concept SpiBus = requires(Bus &bus, std::span<const std::uint8_t> tx, std::span<std::uint8_t> rx) {
-    { bus.transfer(tx, rx) } -> std::same_as<void>;
+concept SpiBus = requires(Bus &bus, std::span<const std::uint8_t> transmit, std::span<std::uint8_t> receive) {
+    { bus.transfer(transmit, receive) } -> std::same_as<void>;
 };
 
 template<typename Bus>
-concept I2cBus = requires(Bus &bus, std::uint16_t address, std::span<const std::uint8_t> tx, std::span<std::uint8_t> rx) {
-    { bus.write(address, tx) } -> std::same_as<void>;
-    { bus.read(address, rx) } -> std::same_as<void>;
+concept I2cBus = requires(Bus &bus, std::uint16_t address, std::span<const std::uint8_t> transmit, std::span<std::uint8_t> receive) {
+    { bus.write(address, transmit) } -> std::same_as<void>;
+    { bus.read(address, receive) } -> std::same_as<void>;
 };
 
 template<typename Buffer, typename Value>
@@ -58,10 +58,11 @@ class MockInputPin
 class MockSpiBus
 {
   public:
-    void transfer(std::span<const std::uint8_t> tx, std::span<std::uint8_t> rx) noexcept
+    void transfer(std::span<const std::uint8_t> transmit, std::span<std::uint8_t> receive) noexcept
     {
-        const auto count = tx.size() < rx.size() ? tx.size() : rx.size();
-        for (std::size_t i = 0; i < count; ++i) { rx[i] = tx[i]; }
+        const auto count = transmit.size() < receive.size() ? transmit.size() : receive.size();
+        auto source = transmit.begin();
+        for (auto &value : receive.first(count)) { value = *source++; }
         m_transferred = count;
     }
 
@@ -74,17 +75,17 @@ class MockSpiBus
 class MockI2cBus
 {
   public:
-    void write(std::uint16_t address, std::span<const std::uint8_t> tx) noexcept
+    void write(std::uint16_t address, std::span<const std::uint8_t> transmit) noexcept
     {
         m_address = address;
-        m_written = tx.size();
+        m_written = transmit.size();
     }
 
-    void read(std::uint16_t address, std::span<std::uint8_t> rx) noexcept
+    void read(std::uint16_t address, std::span<std::uint8_t> receive) noexcept
     {
         m_address = address;
-        for (std::size_t i = 0; i < rx.size(); ++i) { rx[i] = 0; }
-        m_read = rx.size();
+        for (auto &value : receive) { value = 0; }
+        m_read = receive.size();
     }
 
     [[nodiscard]] std::uint16_t address() const noexcept { return m_address; }
