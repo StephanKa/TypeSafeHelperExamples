@@ -103,7 +103,8 @@
       "inherits": "conf-vcpkg",
       "cacheVariables": {
         "VCPKG_TARGET_TRIPLET": "arm-none-eabi-cortex-m4",
-        "VCPKG_HOST_TRIPLET": "x64-linux"
+        "VCPKG_HOST_TRIPLET": "x64-linux",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/cmake/arm-cortex-gnu/ArmCortexM4Gnu.cmake"
       }
     },
     {
